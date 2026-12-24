@@ -142,6 +142,7 @@ S = {
 - 顶部两个 chip 显示当前学术/培训类与水平，点「设置里可调整」跳转；
 - 有进行中的练习时给一条「建议先继续」横幅；
 - 「＋ 添加我自己的题目」（见 5.2.3）；
+- 「⇪ 批量导入题库」（见 5.2.4）；
 - 口语 4 张卡、写作 4 张卡（写作顺序：Task 1 小作文 → Task 2 大作文 → 中译英 → 逻辑段落）；
 - 点卡片 `start-mod`：优先接着自己练到一半的同题型，其次接今日计划，都没有就新开一道自主练习（`adhocTask`，不占今日任务）。
 
@@ -158,6 +159,19 @@ S = {
 
 流程：选题型（口语/写作）→ 选分类（下拉，选项与练习页分类一致 `addQSubs()`）→ 主题 → 英文题干 / 中文原文 → 保存。
 保存后写入 `bank`（`source:'user'`），立即建一道自主练习并进入。
+
+**5.2.4 批量导入题库 `openImport()`**
+
+练习页「⇪ 批量导入题库」，两种模式：
+
+- **粘贴题目**，支持三种写法：
+  1. JSON 数组：`[{"en":"...","zh":"...","t":"日常","hint":"..."}]`（也可带完整 `h:{d,o,k}`）；
+  2. 每行一条，字段用 `|` 或制表符分隔：`英文题干 | 中文 | 主题 | 方向提示`；
+  3. 每行可带题型：`p3 | 英文 | 中文 | 主题 | 提示`（题型代号见 `IMP_MODS`，另有 `p1/p2/free/trans/para/task2/task1a/task1g`）。
+  不带题型时按顶部下拉的分类入库；题干含逗号时不要用逗号当分隔符。
+- **词表转题目**：粘贴词表（每行一个词，或「词,释义」）→ 选分类与数量（1–30）→「用 AI 生成题目」→ 模型按模板返回 JSON 数组 → 自动回落成预览 → 导入。生成的是原创练习题，不涉及真题版权；中译英题型会让模型输出含目标词的中文句子而不是英文题干。
+
+实现：`parseImport(text, defMod)` 解析并校验，`impNorm()` 统一成题目对象，返回 `{items, errors}`；`impPreviewText()` 显示识别条数、题型分布、前 3 条样例、重复数量与错误行；入库时按「同分类 + 相同英文或相同中文」跳过重复，id 用 `uid('u_')`，`source:'user'`。词表生成走 `callAI()`，消耗 1 次每日批改额度。
 
 ### 5.3 复习（`viewReview`）
 
@@ -244,6 +258,7 @@ feeds.push(fb) → feedbackPanel(fb, t) 渲染
 | 7 今日 | 首页 | `viewHome` |
 | 8 练习 | 选择页与会话页 | `viewPractice` `practicePicker` `practiceSession` |
 | 8b 自建题 | 添加题目弹层 | `openAddQ` `addQSubs` `readAddQ` |
+| 8c 批量导入 | 粘贴导入 / 词表转题目 | `openImport` `readImp` `parseImport` `impNorm` `impPreviewText` `IMP_MODS` |
 | 9 编辑器 | 绑定与当前任务 | `currentTask` `currentStage` `bindEditor` |
 | 9b 本机检查 | 早期「本机规则检查」的残留（界面已删除，不再被调用） | — |
 | 11 提示词 | 批改提示词、解析 | `buildPrompt` `promptKey/promptTpl/promptFor` `parseFeedback` |
@@ -290,6 +305,10 @@ feeds.push(fb) → feedbackPanel(fb, t) 渲染
 - 想加新字段（例如「错误数量统计」）：三处一起改 —— `buildPrompt` 的输出 JSON 模板、`parseFeedback` 的 `out` 与赋值、`feedbackPanel` 里的渲染；
 - 想改三模块归属：改 `feedbackPanel` 里 `mode → allow` 的映射表，以及各 `xxxBody` 里取哪些字段；
 - 不想动代码也行：批改面板里「查看/改提示词」可直接改，按 `模块|阶段` 记忆。
+
+### 10.5b 改「词表转题目」的生成规则
+
+在事件分支 `case 'imp-gen'` 里拼的那段 `prompt` 数组：想换题型风格、加例句要求、限制题目长度，都改这几行；返回必须仍是 JSON 数组（字段 `en/zh/t/hint`），否则解析会失败。想给生成结果加上「必须包含目标词」这类约束，也在这里加。
 
 ### 10.6 改分数规则
 
