@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>每日英语 · 口语与写作</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="每日英语">
+<style>
+:root{
+  --bg:#f5f7f8; --card:#ffffff; --ink:#182024; --ink2:#5b6b73; --ink3:#8b9aa3;
+  --line:#e6ecee; --brand:#0f766e; --brand2:#0ea5a0; --brandSoft:#e6f5f3;
+  --warn:#b45309; --warnSoft:#fdf3e3; --err:#b91c1c; --errSoft:#fdecec;
+  --ok:#0f766e; --okSoft:#e8f5f2; --accent:#7c3aed; --accentSoft:#f2ecff;
+  --radius:16px; --shadow:0 1px 2px rgba(16,24,32,.04),0 8px 24px rgba(16,24,32,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+body.no-nav{padding-bottom:0}
+a{color:var(--brand);text-decoration:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:16px;color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.35}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.topbar{
+  position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(12px);
+  background:rgba(245,247,248,.86);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top)) 0 8px;
+}
+.topbar .wrap{display:flex;align-items:center;gap:10px}
+.topbar h1{font-size:17px;font-weight:700;letter-spacing:.2px}
+.topbar .sub{font-size:12px;color:var(--ink3);font-weight:400}
+.tb-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.iconbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink3);display:inline-block}
+.dot.saved{background:var(--brand2)} .dot.syncing{background:#d97706} .dot.err{background:var(--err)}
+
+.page{padding-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.card.tight{padding:12px}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--ink3);font-size:13px}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.bold{font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:13px;color:var(--ink2);white-space:nowrap
+}
+.chip.on{background:var(--brandSoft);border-color:#b9e2dc;color:#0b5f59;font-weight:600}
+.chip.ghost{background:transparent}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;background:#f1f4f5;color:var(--ink2);border:1px solid var(--line)}
+.pill.brand{background:var(--brandSoft);color:#0b5f59;border-color:#bfe3de}
+.pill.warn{background:var(--warnSoft);color:var(--warn);border-color:#f3dfb9}
+.pill.acc{background:var(--accentSoft);color:#5b21b6;border-color:#ddd0fb}
+.pill.err{background:var(--errSoft);color:var(--err);border-color:#f5cdcd}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 16px;border-radius:12px;font-weight:600;font-size:14.5px;
+  background:var(--brand);color:#fff;border:1px solid var(--brand);
+  transition:transform .06s ease, opacity .15s
+}
+.btn:active{transform:scale(.985)}
+.btn.block{width:100%}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);font-weight:500}
+.btn.soft{background:var(--brandSoft);color:#0b5f59;border-color:#c9e7e2}
+.btn.warnbtn{background:var(--warnSoft);color:#92400e;border-color:#f0dcb6}
+.btn.danger{background:#fff;color:var(--err);border-color:#f2c9c9}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.hero{
+  background:linear-gradient(135deg,#0f766e 0%,#0d9488 55%,#14b8a6 100%);
+  color:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 26px rgba(15,118,110,.22)
+}
+.hero h2{font-size:20px;letter-spacing:.3px}
+.hero .meta{opacity:.85;font-size:13px;margin-top:4px}
+.hero .stats{display:flex;gap:18px;margin-top:14px}
+.hero .stat b{font-size:19px;display:block;line-height:1.2}
+.hero .stat span{font-size:11.5px;opacity:.85}
+.task{
+  display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;margin-bottom:10px
+}
+.task.done{background:#fbfdfc;border-color:#d9ece8}
+.task.active{border-color:#a7d9d2;background:#f5fbfa}
+.task .kind{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--brandSoft);color:#0b5f59;font-weight:700;font-size:12px
+}
+.task .kind.w{background:var(--accentSoft);color:#5b21b6}
+.task .kind.r{background:var(--warnSoft);color:#92400e}
+.task h4{font-size:14.5px;margin-bottom:2px}
+.task .qt{font-size:13px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.task .go{flex:0 0 auto;align-self:center}
+.empty{text-align:center;padding:28px 10px;color:var(--ink3);font-size:13.5px}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.section-title{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:14px;font-weight:700;color:var(--ink)}
+.section-title .bar{width:3px;height:14px;background:var(--brand2);border-radius:2px}
+.qbox{background:#fbfdfd;border:1px solid #dfeceb;border-radius:14px;padding:14px}
+.qbox .en{font-size:16.5px;font-weight:600;line-height:1.55}
+.qbox .zh{font-size:13px;color:var(--ink2);margin-top:6px}
+.bullets{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:13.5px}
+.bullets li{margin:3px 0}
+textarea{
+  width:100%;min-height:160px;resize:vertical;padding:13px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;line-height:1.75;outline:none
+}
+textarea:focus{border-color:#8fd4cb;box-shadow:0 0 0 3px rgba(14,165,160,.12)}
+.count{font-size:12px;color:var(--ink3);text-align:right;margin-top:-6px}
+.hintstack .hint{
+  border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px;background:#fff
+}
+.hint .h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
+.hint .body{margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.hint .body ol,.hint .body ul{margin:0;padding-left:18px}
+.lock{opacity:.55}
+.fb{border-radius:14px;border:1px solid var(--line);background:#fff;padding:13px;margin-top:12px}
+.fb .head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fb .layer{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.fb .layer h5{font-size:13px;color:var(--ink3);font-weight:700;letter-spacing:.4px;margin-bottom:6px}
+.issue{border-left:3px solid var(--brand2);padding:6px 0 6px 10px;margin:8px 0}
+.issue.gram{border-color:var(--err)} .issue.nat{border-color:#d97706} .issue.up{border-color:var(--accent)}
+.issue .o{font-size:13.5px;text-decoration:line-through;color:var(--ink3)}
+.issue .s{font-size:14px;font-weight:600;color:#0b5f59;margin-top:2px}
+.issue .r{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.rewrite{background:var(--brandSoft);border-radius:12px;padding:12px;font-size:14px;line-height:1.7;color:#0b4f4a;margin-top:8px;white-space:pre-wrap}
+.promptbox{background:#0f1a1d;color:#d7e6e4;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.6;max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.nav .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:12px;color:var(--ink3);font-size:11.5px}
+.nav button .ic{font-size:19px;line-height:1}
+.nav button.on{color:var(--brand);font-weight:700}
+.nav button.on .ic{transform:translateY(-1px)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(12,20,24,.42);display:none;align-items:flex-end}
+.modal.on{display:flex}
+.sheet{
+  width:100%;max-width:720px;margin:0 auto;background:var(--bg);border-radius:18px 18px 0 0;
+  max-height:88vh;overflow:auto;padding:14px 16px calc(18px + env(safe-area-inset-bottom));
+  animation:up .22s ease
+}
+@keyframes up{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .head{display:flex;align-items:center;gap:10px;margin-bottom:10px;position:sticky;top:0;background:var(--bg);padding-bottom:8px}
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+  background:#12211f;color:#eaf7f4;padding:9px 15px;border-radius:999px;font-size:13px;z-index:60;
+  opacity:0;pointer-events:none;transition:.2s;max-width:86vw;text-align:center
+}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.banner{border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:12px;border:1px solid}
+.banner.info{background:#f2f7f8;border-color:#dbe8ea;color:#33474f}
+.banner.warn{background:var(--warnSoft);border-color:#f0dcb6;color:#7c2d12}
+.banner.err{background:var(--errSoft);border-color:#f3caca;color:#7f1d1d}
+.list-item{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.list-item:last-child{border-bottom:0}
+.list-item .chev{color:var(--ink3);font-size:15px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:8px 10px;font-size:13.5px}
+.kv .k{color:var(--ink3)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+.field input[type=text],.field input[type=password],.field input[type=number],.field select{
+  width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;outline:none
+}
+.field input:focus,.field select:focus{border-color:#8fd4cb}
+.switch{position:relative;width:46px;height:26px;border-radius:999px;background:#dfe7e9;flex:0 0 46px;transition:.18s}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--brand2)} .switch.on:after{left:23px}
+.seg{display:flex;background:#eff3f4;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:7px 8px;border-radius:9px;font-size:13px;color:var(--ink2)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);color:var(--brand);font-weight:700}
+.table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.table th,.table td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.table th{background:#f2f6f7;font-weight:600}
+.compare{display:grid;grid-template-columns:1fr;gap:10px}
+.cmp{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+.cmp h5{font-size:12px;color:var(--ink3);margin-bottom:6px;letter-spacing:.3px}
+.cmp .t{font-size:13.5px;white-space:pre-wrap;line-height:1.7}
+.cmp.new{border-color:#bfe3de;background:#f7fcfb}
+.tagcloud{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chart{display:flex;gap:4px;align-items:flex-end;height:64px;margin-top:8px}
+.chart .b{flex:1;background:#dfeeec;border-radius:5px 5px 0 0;position:relative}
+.chart .b.on{background:var(--brand2)}
+.chart .b span{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:10px;color:var(--ink3)}
+@media(min-width:640px){
+  .compare{grid-template-columns:1fr 1fr}
+  body{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div>
+      <h1 id="tbTitle">今日</h1>
+      <div class="sub" id="tbSub"></div>
+    </div>
+    <div class="tb-right">
+      <span class="tiny muted" id="saveState"><span class="dot saved"></span> 已保存</span>
+    </div>
+  </div>
+</div>
+<div id="app" class="wrap page"></div>
+<div class="nav" id="nav">
+  <div class="inner">
+    <button data-nav="home"><span class="ic">◎</span>今日</button>
+    <button data-nav="practice"><span class="ic">✎</span>练习</button>
+    <button data-nav="review"><span class="ic">↻</span>复习</button>
+    <button data-nav="me"><span class="ic">☰</span>我的</button>
+  </div>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* =========================================================
+   每日英语 · 口语与写作训练（单文件 PWA）
+   数据全部保存在本机 localStorage，可导出/导入 JSON
+   ========================================================= */
+'use strict';
+
+/* ============ 1. 题库（自建，可被使用记录标记） ============ */
+const BANK = [
+/* --- 口语 Part 1 --- */
+{id:'p1_01',m:'p1',t:'学习',lv:'basic',min:3,en:'Do you prefer studying alone or with others?',
+ zh:'你更喜欢独自学习还是和别人一起学习？',
+ h:{d:'从效率、交流、专注程度三个角度想。',o:['先直接说偏好：one or the other','给一个理由：专注 / 效率 / 讨论','举一个小例子：写论文、准备考试'],k:['focus','work at my own pace','exchange ideas','get distracted']}},
+{id:'p1_02',m:'p1',t:'日常',lv:'basic',min:3,en:'What do you usually do in the evening?',
+ zh:'你晚上通常做什么？',
+ h:{d:'按时间顺序说两三件事。',o:['先说最固定的一件事','补充第二件事：学习 / 运动 / 家务','用频率词收尾：usually, most days'],k:['after dinner','wind down','for about an hour','once in a while']}},
+{id:'p1_03',m:'p1',t:'文化',lv:'basic',min:3,en:'Do you like reading books?',
+ zh:'你喜欢读书吗？',
+ h:{d:'说喜欢或不喜欢都可以，重点是给出原因。',o:['表态 + 类型：fiction / non-fiction','说明原因：放松 / 学新东西','举例：最近读的一本'],k:['be into','get lost in','non-fiction','on my reading list']}},
+{id:'p1_04',m:'p1',t:'日常',lv:'basic',min:3,en:'How do you usually get to school or work?',
+ zh:'你通常怎么去学校或上班？',
+ h:{d:'交通方式 + 时间 + 你觉得怎么样。',o:['说方式和耗时','说原因：便宜 / 快 / 方便','说一个小不满或小偏好'],k:['commute','it takes me about','crowded during rush hour','more reliable']}},
+{id:'p1_05',m:'p1',t:'社会',lv:'mid',min:3,en:'Do you often use public transport?',
+ zh:'你经常使用公共交通吗？',
+ h:{d:'先回答频率，再给理由和一个细节。',o:['频率：almost every day / rarely','理由：省钱、环保、不用找车位','细节：地铁比公交准时'],k:['on a regular basis','save the hassle of','eco-friendly','run on time']}},
+{id:'p1_06',m:'p1',t:'文化',lv:'basic',min:3,en:'What kind of music do you like?',
+ zh:'你喜欢什么类型的音乐？',
+ h:{d:'类型 + 场景 + 一个具体例子。',o:['说类型：instrumental / folk / pop','说什么场景听：写东西时、通勤时','举一首或一个歌手'],k:['instrumental','put me in the right mood','background music','a huge fan of']}},
+{id:'p1_07',m:'p1',t:'地点',lv:'basic',min:3,en:'Is there a place near your home that you visit often?',
+ zh:'你家附近有没有你常去的地方？',
+ h:{d:'地点 + 去做什么 + 为什么喜欢。',o:['说地点：a small park / a café','说去做什么','说感受：quiet, familiar'],k:['a couple of minutes away','drop by','a quiet corner','feel at home']}},
+{id:'p1_08',m:'p1',t:'科技',lv:'mid',min:3,en:'Do you prefer writing by hand or typing?',
+ zh:'你更喜欢手写还是打字？',
+ h:{d:'做选择 + 两个理由。',o:['先给偏好','理由一：速度 / 修改方便','理由二：记忆 / 正式场合需要手写'],k:['jot things down','easy to revise','keep a record','for anything formal']}},
+
+/* --- 口语 Part 2（话题卡） --- */
+{id:'p2_01',m:'p2',t:'人物',lv:'mid',min:6,en:'Describe a person who once helped you.',
+ zh:'描述一个曾经帮助过你的人。',
+ bullets:['who this person is','how you know him or her','what he or she did','why the help mattered to you'],
+ h:{d:'把四个要点串成一个完整叙事，不要逐条罗列。',o:['开头交代人物和关系','中间讲一件具体的事，有时间、地点、困难','结尾说这件事对你的影响'],k:['I first met him when','I was struggling with','out of the blue','it made a real difference']}},
+{id:'p2_02',m:'p2',t:'地点',lv:'mid',min:6,en:'Describe a place where you like to relax.',
+ zh:'描述一个你喜欢去放松的地方。',
+ bullets:['where it is','what it looks like','what you do there','why it helps you relax'],
+ h:{d:'先给整体画面，再给一个具体细节，最后说感受。',o:['位置和怎么去','视觉描写两三个细节','你在那里做什么','为什么能放松'],k:['tucked away','overlook','sit on the bench','clear my head']}},
+{id:'p2_03',m:'p2',t:'经历',lv:'adv',min:6,en:'Describe an important decision you made recently.',
+ zh:'描述你最近做过的一个重要决定。',
+ bullets:['what the decision was','what the situation was','what you considered','how you feel about it now'],
+ h:{d:'重点是「权衡」：你放弃了什么、得到了什么。',o:['交代背景和选项','说你在犹豫什么','说最后怎么定下来的','评价结果'],k:['weigh up the pros and cons','I was torn between','in the end I went for','no regrets so far']}},
+{id:'p2_04',m:'p2',t:'学习',lv:'mid',min:6,en:'Describe a skill you would like to learn.',
+ zh:'描述一项你想学的技能。',
+ bullets:['what the skill is','why you want to learn it','how you would learn it','what difficulty you expect'],
+ h:{d:'把「想学」和「对未来的用处」说清楚。',o:['说技能是什么、现在什么水平','说动机：实用 / 兴趣','说学习路径','说预想的困难'],k:['pick up','step by step','it comes in handy','the steepest part']}},
+
+/* --- 口语 Part 3 --- */
+{id:'p3_01',m:'p3',t:'教育',lv:'adv',min:6,en:'Do you think online learning can replace classroom learning?',
+ zh:'你认为在线学习能取代课堂学习吗？',
+ h:{d:'观点 + 理由 + 例子 + 让步，四步都别少。',o:['给出立场（可以是有条件的）','给两个理由：灵活性、互动','举一个具体情境','承认另一面的合理性'],k:['to some extent','face-to-face interaction','it depends on','I would argue that']}},
+{id:'p3_02',m:'p3',t:'社会',lv:'adv',min:6,en:'Why do so many young people prefer to live in cities?',
+ zh:'为什么很多年轻人更愿意住在城市？',
+ h:{d:'问的是「为什么」，不要写成「我喜欢城市」。',o:['原因一：工作机会','原因二：生活便利与社交','补一句代价：房租、压力'],k:['job opportunities','career prospects','be priced out of','a trade-off']}},
+{id:'p3_03',m:'p3',t:'科技',lv:'adv',min:6,en:'How has technology changed the way people communicate?',
+ zh:'科技如何改变了人们的沟通方式？',
+ h:{d:'要说「变化」：以前怎样，现在怎样。',o:['过去：慢、正式、有限','现在：即时、碎片、跨地域','代价：浅层交流、注意力'],k:['instant messaging','keep in touch','at the expense of','a double-edged sword']}},
+{id:'p3_04',m:'p3',t:'文化',lv:'adv',min:6,en:'Should governments spend public money on libraries?',
+ zh:'政府应该把公共资金花在图书馆上吗？',
+ h:{d:'这是「应该」类问题，必须有立场和权衡。',o:['立场：应该 / 优先级较低','理由：平等获取信息、公共空间','对比：钱花在别处是否更有效','结论回到立场'],k:['public funding','equal access','a better use of money','on balance']}},
+
+/* --- 自由话题 --- */
+{id:'fr_01',m:'free',t:'学习',lv:'mid',min:5,en:'Talk about your study routine and one thing you want to improve.',
+ zh:'说说你的学习习惯，以及你想改进的一点。',
+ h:{d:'先描述现状，再说问题和改法。',o:['一天/一周怎么安排','最有效的一环','最想改的一环及具体做法'],k:['block out time','procrastinate','cut down on','one thing at a time']}},
+{id:'fr_02',m:'free',t:'社会',lv:'adv',min:6,en:'Explain a recent issue you found interesting, and what you think about it.',
+ zh:'讲一个你最近觉得有意思的议题，以及你的看法。',
+ h:{d:'背景一句、争议一句、你的判断两句。',o:['用一句话说清是什么事','说双方在争什么','给出你的判断和理由'],k:['what caught my attention','the debate is about','my reading of it is','the bigger question is']}},
+
+/* --- 中译英 --- */
+{id:'tr_01',m:'trans',t:'学习',lv:'mid',min:8,
+ zh:'我喜欢独自学习，因为这样我可以按照自己的节奏安排任务。不过，当我遇到复杂问题时，与同学讨论也能帮助我发现新的思路。',
+ h:{d:'注意「不过」是转折，第二句要接得住。',o:['第一句：偏好 + 原因','第二句：让步 + 具体好处','注意「发现新的思路」不要写成 find new ideas 就结束'],k:['at my own pace','when it comes to','come across','a fresh perspective']}},
+{id:'tr_02',m:'trans',t:'社会',lv:'mid',min:8,
+ zh:'这座城市的公共交通近年来改善了很多。地铁不仅更快，而且在高峰期比开车更可靠。因此，越来越多的人选择放弃私家车。',
+ h:{d:'注意「不仅……而且」，以及因果连接。',o:['第一句总述变化','第二句用 not only ... but also','第三句用结果连接词'],k:['public transport','during rush hour','give up','as a result']}},
+{id:'tr_03',m:'trans',t:'教育',lv:'mid',min:8,
+ zh:'在线课程最大的优势是灵活，但它也要求学生有很强的自我管理能力。如果缺少这种能力，学习效果可能不如传统课堂。',
+ h:{d:'「如果缺少这种能力」要用条件句，主语不要丢。',o:['第一句：优势','第二句：但是 + 要求','第三句：条件 + 结果'],k:['flexibility','self-discipline','without which','fall short of']}},
+{id:'tr_04',m:'trans',t:'环境',lv:'mid',min:8,
+ zh:'减少一次性塑料袋的使用并不难，但需要每个人都做出一点改变。一些超市已经开始对塑料袋收费，这在一定程度上起到了作用。',
+ h:{d:'「起到作用」用 work / help，不要直译。',o:['第一句：评价 + 条件','第二句：举例说明','第三句：评价效果'],k:['single-use','charge for','make a difference','to some extent']}},
+{id:'tr_05',m:'trans',t:'工作',lv:'adv',min:8,
+ zh:'很多学生做兼职，一方面是为了减轻经济压力，另一方面也是为了积累工作经验。不过，如果时间安排不当，兼职可能会影响学业。',
+ h:{d:'「一方面……另一方面」用 for one thing / for another。',o:['第一句：现象 + 两个目的','第二句：转折 + 条件 + 后果'],k:['part-time job','ease the financial burden','gain work experience','interfere with']}},
+{id:'tr_06',m:'trans',t:'科技',lv:'adv',min:8,
+ zh:'社交媒体让人更容易保持联系，但也让交流变得表面化。我们常常点赞，却很少真正交谈。',
+ h:{d:'「表面化」用 superficial；「很少」注意否定副词位置。',o:['第一句：好处 + 代价（but）','第二句：具体表现对比'],k:['stay in touch','superficial','hit the like button','rarely have a real conversation']}},
+{id:'tr_07',m:'trans',t:'健康',lv:'basic',min:7,
+ zh:'我通常自己做饭，因为这样可以控制油和盐的用量。周末我会多准备一些，工作忙的时候就不用点外卖。',
+ h:{d:'注意时态：习惯用一般现在时，周末安排也用现在时。',o:['第一句：习惯 + 原因','第二句：具体做法 + 好处'],k:['cook for myself','keep an eye on','prepare in advance','order takeaway']}},
+{id:'tr_08',m:'trans',t:'文化',lv:'mid',min:8,
+ zh:'图书馆不只是借书的地方，它还是一个安静、免费的公共空间。对没有安静学习环境的人来说，这一点尤其重要。',
+ h:{d:'「不只是」用 more than / not just；「对……来说」注意介词。',o:['第一句：重新定义图书馆','第二句：指出对谁重要、为什么'],k:['more than a place to','public space','a quiet place to study','especially for']}},
+
+/* --- 逻辑段落 --- */
+{id:'pa_01',m:'para',t:'教育',lv:'mid',min:12,
+ en:'Some people think online learning is better than classroom learning. Why might people hold this view?',
+ zh:'有人认为线上学习优于课堂学习。人们为什么会有这种看法？',
+ h:{d:'一段话走完「观点—原因—例子—回扣」，不要写成分点清单。',o:['主题句：线上学习更灵活','解释：时间与地点可自定','例子：需要兼职的学生','回扣：因此减少了时间限制'],k:['One reason is that','This means that','For example','As a result']}},
+{id:'pa_02',m:'para',t:'教育',lv:'adv',min:12,
+ en:'Some people believe university education should be free for everyone. Why might they think so?',
+ zh:'有人认为大学教育应该对所有人免费。他们为什么这样想？',
+ h:{d:'注意：题目问「为什么」，不是问你赞成不赞成。',o:['主题句：教育机会平等','解释：学费会挡住低收入家庭','例子：一个具体情境','回扣：社会整体受益'],k:['equal access','financial barrier','talent goes to waste','a better-educated workforce']}},
+{id:'pa_03',m:'para',t:'工作',lv:'mid',min:12,
+ en:'More companies now allow employees to work from home. What are the advantages of this change?',
+ zh:'越来越多的公司允许员工居家办公。这种变化有哪些好处？',
+ h:{d:'挑一个最主要的好处写透，不要列五条。',o:['主题句：省下通勤时间','解释：时间可以用于工作或休息','例子：每天两小时通勤','回扣：效率与满意度提升'],k:['cut out the commute','extra hours','less worn out','productivity']}},
+{id:'pa_04',m:'para',t:'社会',lv:'adv',min:12,
+ en:'Why do some people prefer to buy second-hand goods rather than new ones?',
+ zh:'为什么有些人更愿意买二手商品而不是新商品？',
+ h:{d:'区分「省钱」和「环保」两类原因，选一个展开。',o:['主题句：价格是主要原因','解释：二手折价明显','例子：家具、电子产品','回扣：预算有限时更实际'],k:['a fraction of the price','gently used','on a tight budget','depreciate quickly']}},
+
+/* --- Task 2 大作文 --- */
+{id:'t2_01',m:'task2',t:'教育',lv:'mid',min:40,
+ en:'Some people believe that university education should be free for all students, while others think students should pay for it. Discuss both views and give your own opinion.',
+ zh:'有人认为大学教育应对所有学生免费，也有人认为学生应自行付费。讨论双方观点并给出你的看法。',
+ h:{d:'题目要求三件事：双方观点 + 你的观点。缺一项任务完成度就掉。',
+  o:['引言：改写题目 + 说明将讨论双方并给出立场','主体一：免费的理由（机会平等、社会收益）','主体二：收费的理由（质量、责任、财政','结论：明确立场，不要中立到底'],k:['equal access to','public funding','place a financial burden on','on balance','I would argue']}},
+{id:'t2_02',m:'task2',t:'科技',lv:'adv',min:40,
+ en:'Some people say that modern communication technology has made relationships between people worse. To what extent do you agree or disagree?',
+ zh:'有人说现代通讯技术让人与人之间的关系变差了。你在多大程度上同意？',
+ h:{d:'to what extent 允许你部分同意，但必须说清「在什么方面变差、在什么方面没变差」。',
+  o:['引言：给出程度立场（largely agree / partly disagree）','主体一：变差的一面（浅层、替代面对面）','主体二：没变差的一面（维持远距离关系）','结论：回到程度'],k:['weaken','face-to-face contact','maintain','a trade-off','to a large extent']}},
+{id:'t2_03',m:'task2',t:'社会',lv:'mid',min:40,
+ en:'Some people think living in cities is better than living in the countryside. Discuss both views and give your own opinion.',
+ zh:'有人认为住在城市比住在乡村更好。讨论双方观点并给出你的看法。',
+ h:{d:'对比要落在同一维度（工作、成本、环境、社交），否则没法比。',
+  o:['引言 + 立场','主体一：城市优势','主体二：乡村优势','结论：按什么人群/阶段更适合'],k:['job prospects','cost of living','sense of community','it depends on','for young graduates']}},
+{id:'t2_04',m:'task2',t:'文化',lv:'adv',min:40,
+ en:'Some people believe governments should spend more money on public art, such as sculptures and paintings in public places. To what extent do you agree or disagree?',
+ zh:'有人认为政府应在公共艺术（如公共雕塑与绘画）上投入更多资金。你在多大程度上同意？',
+ h:{d:'公共资金题必须处理「机会成本」：这笔钱还能花在哪。',
+  o:['引言：立场（有条件同意）','主体一：公共艺术的价值（认同感、免费可及）','主体二：优先级争议（医疗、教育）','结论：比例上的建议'],k:['public funding','civic pride','competing priorities','a modest share','arguably']}},
+
+/* --- Task 1 学术类：表格数据 --- */
+{id:'t1a_01',m:'task1a',t:'科技',lv:'mid',min:25,
+ en:'The table below shows the percentage of households with internet access in four countries in 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+ zh:'下表为四个国家 2010 年与 2020 年家庭互联网接入比例。总结主要特征并作比较。',
+ table:{title:'Households with internet access (%)',cols:['Country','2010','2020'],rows:[['Country A','64','95'],['Country B','41','88'],['Country C','22','61'],['Country D','78','92']]},
+ h:{d:'先概述整体趋势（都在上升、差距缩小），再分段报数据；不要逐格念表。',
+  o:['第一段：改写题目 + 概述（overall trend）','第二段：起点最高的两国','第三段：增长最快的两国','不要写原因，Task 1 不解释原因'],k:['overall','rise from ... to ...','the highest proportion','narrow the gap','respectively']}},
+{id:'t1a_02',m:'task1a',t:'社会',lv:'mid',min:25,
+ en:'The table below shows how people in one city travelled to work in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+ zh:'下表为一个城市 2000 年与 2020 年通勤方式的比例。总结主要特征并作比较。',
+ table:{title:'Mode of transport to work (%)',cols:['Mode','2000','2020'],rows:[['Car','52','34'],['Bus','24','19'],['Metro','9','28'],['Bicycle','8','11'],['On foot','7','8']]},
+ h:{d:'重点是「谁升谁降」，注意最大变化不是最大数值。',
+  o:['第一段：改写 + 概述（car 下降、metro 上升）','第二段：下降的两项','第三段：上升的三项','用 while / whereas 做对比'],k:['decline','rise sharply','the most striking change','account for','while']}},
+
+/* --- Task 1 培训类：书信 --- */
+{id:'t1g_01',m:'task1g',t:'学习',lv:'mid',min:25,
+ en:'You recently took a short course but were not satisfied with it. Write a letter to the course organiser. In your letter: explain which course you took; say what problems you had; suggest what they could do to improve.',
+ zh:'你最近参加了一门短期课程但不满意。给课程主办方写一封信：说明课程名称；遇到的问题；改进建议。',
+ h:{d:'培训类书信要有称呼、目的、三个要点、结束语；语气按对象调整。',
+  o:['Dear Sir or Madam,','第一段：写信目的','第二段：具体问题（两个）','第三段：建议','结尾：期待回复 + Yours faithfully'],k:['I am writing to','I was disappointed to find','It would be helpful if','I look forward to hearing from you']}},
+{id:'t1g_02',m:'task1g',t:'工作',lv:'mid',min:25,
+ en:'You are going to attend a training course in another city. Write a letter to a colleague. In your letter: ask about accommodation; explain what you need help with; suggest a time to meet.',
+ zh:'你要去另一个城市参加培训。给同事写信：询问住宿；说明需要什么帮助；建议见面时间。',
+ h:{d:'这是半正式信，语气可以比投诉信温和。',
+  o:['Dear ... ,','第一段：说明行程','第二段：问住宿 + 请求帮助','第三段：建议见面时间','结尾：Thanks + Best regards'],k:['I am writing to ask about','Could you possibly','It would be great if','How about']}}
+];
+
+/* ============ 2. 工具函数 ============ */
+const $ = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const KEY='engTrainer.v2';
+const DAY=86400000;
+function uid(p){return (p||'')+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function pad(n){return n<10?'0'+n:''+n}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fmtDate(s){const p=s.split('-');return p[0]+'/'+p[1]+'/'+p[2]}
+function fmtTime(t){const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function wordCount(s){const m=String(s||'').trim().match(/[A-Za-z0-9’'"-]+/g);return m?m.length:0}
+function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||1800)}
+function daysBetween(a,b){const d1=new Date(a+'T00:00:00'),d2=new Date(b+'T00:00:00');return Math.round((d2-d1)/DAY)}
+function recentDates(n){const arr=[],t=new Date();for(let i=0;i<n;i++){const d=new Date(t.getTime()-i*DAY);arr.push(todayStr(d))}return arr.reverse()}
+
+/* ============ 3. 状态 ============ */
+const SPEAK_MODS=['p1','p2','p3','free'];
+const WRITE_MODS=['trans','para','task2','task1a','task1g'];
+const MOD_LABEL={p1:'口语 Part 1',p2:'口语 Part 2',p3:'口语 Part 3',free:'自由话题',trans:'中译英',para:'逻辑段落',task2:'Task 2 大作文',task1a:'Task 1 学术图表',task1g:'Task 1 培训书信'};
+const MOD_SHORT={p1:'P1',p2:'P2',p3:'P3',free:'自由',trans:'译',para:'段',task2:'T2',task1a:'T1',task1g:'T1'};
+let S=null;
+let UI={view:'home', pracMod:null, taskId:null, stage:0, hintLevel:0, fbMode:'natural', showPrompt:false, recFilter:'all'};
+
+function defaultState(){
+  return {ver:2, createdAt:Date.now(),
+    settings:{exam:'academic',level:'uncertain',minutes:35,pace:'standard',focus:'balanced',topics:[],
+      dailySpeak:1,hintDefault:0,aiMode:'manual',aiLimit:10,api:{url:'',key:'',model:'',proxy:''},
+      remindOn:false,remind:'20:00',strictName:false},
+    aiUsed:{d:'',n:0},
+    bank:BANK.map(q=>Object.assign({},q,{source:'builtin',used:0,lastUsed:null})),
+    tasks:[], feeds:[], favs:[], sync:{last:0, state:'local'}};
+}
+function migrate(){
+  if(!S||typeof S!=='object') S=defaultState();
+  const d=defaultState();
+  S.ver=2;
+  S.settings=Object.assign({},d.settings,S.settings||{});
+  S.settings.api=Object.assign({},d.settings.api,S.settings.api||{});
+  S.aiUsed=S.aiUsed||{d:'',n:0};
+  ['tasks','feeds','favs'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+  S.sync=S.sync||{last:0,state:'local'};
+  if(!Array.isArray(S.bank)) S.bank=[];
+  // 合并内置题库（保留用户使用记录）
+  BANK.forEach(q=>{
+    const ex=S.bank.find(b=>b.id===q.id);
+    if(!ex) S.bank.push(Object.assign({},q,{source:'builtin',used:0,lastUsed:null}));
+    else Object.assign(ex,q,{source:ex.source||'builtin'});
+  });
+  S.bank.forEach(b=>{b.used=b.used||0;b.lastUsed=b.lastUsed||null});
+  // 提示默认改为关闭（只做一次，之后尊重用户自己的选择）
+  if(!S.hintFixV3){ S.settings.hintDefault=0; S.hintFixV3=1; }
+  // 云同步改为纯手动（不再自动推送）
+  if(S.settings.cloud) S.settings.cloud.auto=false;
+}
+function load(){
+  try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null}catch(e){S=null}
+  migrate();
+}
+let saveTimer=null;
+function save(immediate){
+  const st=$('#saveState');
+  if(st){st.innerHTML='<span class="dot syncing"></span> 保存中…'}
+  clearTimeout(saveTimer);
+  const doSave=()=>{
+    try{
+      localStorage.setItem(KEY,JSON.stringify(S));
+      S.sync.last=Date.now();
+      if(st){
+        st.innerHTML='<span class="dot saved"></span> 已保存';
+      }
+    }catch(e){
+      if(st) st.innerHTML='<span class="dot err"></span> 保存失败，请导出备份';
+      toast('本机存储失败：可能空间不足或被浏览器限制');
+    }
+  };
+  if(immediate) doSave(); else saveTimer=setTimeout(doSave,400);
+}
+
+/* ============ 4. 题目轮换 ============ */
+function levelOk(q){
+  const lv=S.settings.level;
+  if(lv==='uncertain') return q.lv!=='adv';
+  if(lv==='basic') return q.lv==='basic';
+  if(lv==='mid') return q.lv!=='adv';
+  return true;
+}
+function enabledMods(){
+  const exam=S.settings.exam;
+  const w=exam==='general'?['trans','para','task2','task1g']:['trans','para','task2','task1a'];
+  const focus=S.settings.focus;
+  if(focus==='speak') return SPEAK_MODS.concat(['trans']);
+  if(focus==='write') return w;
+  return SPEAK_MODS.concat(w);
+}
+function pickQuestion(mod,excludeId){
+  const pool=S.bank.filter(q=>q.m===mod&&levelOk(q));
+  const fallback=S.bank.filter(q=>q.m===mod);
+  const list=pool.length?pool:fallback;
+  if(!list.length) return null;
+  const lastTopics=recentTopics();
+  const scored=list.map(q=>{
+    let s=Math.random()*10;
+    s += (q.used||0)===0? 30 : 0;                 // 没做过优先
+    s += q.used? Math.max(0,10-q.used*2):0;
+    if(lastTopics.includes(q.t)) s-=12;            // 避免近期同主题
+    if(q.lastUsed&&daysBetween(q.lastUsed,todayStr())<3) s-=8;
+    if(q.id===excludeId) s-=100;
+    if(S.settings.topics.length&&S.settings.topics.includes(q.t)) s+=8;
+    return {q,s};
+  }).sort((a,b)=>b.s-a.s);
+  const top=scored.slice(0,4);
+  return (top[Math.floor(Math.random()*top.length)]||top[0]).q;
+}
+function recentTopics(){
+  const t=S.tasks.slice().sort((a,b)=>b.createdAt-a.createdAt).slice(0,3);
+  return t.map(x=>{const q=getQ(x.qid);return q?q.t:''}).filter(Boolean);
+}
+function getQ(id){return S.bank.find(q=>q.id===id)||null}
+function touchQ(id){const q=getQ(id);if(q){q.used=(q.used||0)+1;q.lastUsed=todayStr()}}
+
+/* ============ 5. 任务与每日计划 ============ */
+function stagesFor(mod){
+  if(mod==='p2') return [{key:'outline',label:'提纲'},{key:'answer',label:'长回答'}];
+  if(mod==='task2') return [{key:'outline',label:'第1天 提纲'},{key:'body',label:'第2天 主体段'},{key:'full',label:'第3天 全文'}];
+  if(mod==='task1a'||mod==='task1g') return [{key:'plan',label:'第1天 提纲/概述'},{key:'detail',label:'第2天 细节段'}];
+  return [{key:'answer',label:'回答'}];
+}
+function estimateMinutes(mod){
+  const map={p1:3,p2:7,p3:6,free:6,trans:9,para:13,task2:40,task1a:26,task1g:26};
+  return map[mod]||8;
+}
+function createTask(mod,qid,date){
+  const q=getQ(qid);
+  const st=stagesFor(mod);
+  const hd=S.settings.hintDefault||0;
+  const t={id:uid('t_'),date:date||todayStr(),mod,qid,title:q?q.t:'',createdAt:Date.now(),
+    status:'pending', stageIdx:0, stages:st.map(s=>({key:s.key,label:s.label,text:'',history:[]})),
+    doneStages:[], hintLevel:hd, hintOpen:{d:hd>=1,o:hd>=2,k:hd>=3}, target:estimateMinutes(mod), feedbackId:null};
+  S.tasks.push(t); touchQ(qid);
+  return t;
+}
+// 今日任务只认「计划生成」的任务；练习页随手点的题不进这里
+function todayTasks(){return S.tasks.filter(t=>t.date===todayStr()&&t.plan&&!t.adhoc)}
+function planTask(mod,qid,date){const t=createTask(mod,qid,date);t.plan=true;return t}
+// 练习页随手点的题：算「自主练习」，不进今日计划、不占今日任务数
+function adhocTask(mod,qid){const t=createTask(mod,qid,todayStr());t.adhoc=true;return t}
+function hasOpenLongTask(){
+  return S.tasks.some(t=>['task2','task1a','task1g','p2'].includes(t.mod)&&t.status!=='done'&&t.status!=='skipped'&&t.stages.some(s=>s.text&&s.text.trim()));
+}
+function buildTodayPlan(force){
+  const date=todayStr();
+  let exist=todayTasks();
+  if(exist.length&&!force) return exist;
+  if(force){ S.tasks=S.tasks.filter(t=>t.date!==date); }
+  const pace=S.settings.pace;
+  const mods=[];
+  // 1) 优先延续正在进行的长任务 —— 不新建
+  const open=S.tasks.find(t=>t.status!=='done'&&t.status!=='skipped'&&['task2','task1a','task1g'].includes(t.mod)&&(t.stages||[]).some(s=>s.text&&s.text.trim()));
+  if(open){ open.date=date; open.plan=true; open.adhoc=false; return todayTasks(); }
+  if(pace==='light'){
+    mods.push(S.settings.focus==='write'?'trans':'p1');
+    if(S.settings.focus==='balanced') mods.push('trans');
+  }else if(pace==='custom'){
+    mods.push('p1');
+  }else{
+    if(S.settings.focus==='speak') mods.push('p1','trans');
+    else if(S.settings.focus==='write') mods.push('trans','para');
+    else mods.push('p1','para','trans');
+  }
+  const speakCount=Math.max(1,Math.min(2,S.settings.dailySpeak||1));
+  let spoke=0;
+  const used=[];
+  mods.forEach(m=>{
+    if(SPEAK_MODS.includes(m)){ if(spoke>=speakCount) return; spoke++; }
+    const q=pickQuestion(m,used[used.length-1]);
+    if(q){used.push(q.id);planTask(m,q.id,date)}
+  });
+  save();
+  return todayTasks();
+}
+// 启动时整理今日任务：先去重（同题只留进度最深的一条），空了再补计划
+function buildTodayPlanIfEmpty(){
+  const date=todayStr();
+  const score=t=>((t.status==='done')?100:0)+((t.stages||[]).filter(s=>s.text&&s.text.trim()).length);
+  const seen={}, kill=new Set();
+  S.tasks.forEach(t=>{
+    if(t.date!==date||!t.plan||t.adhoc) return;
+    const k=t.mod+'|'+t.qid;
+    const o=seen[k];
+    if(!o){seen[k]=t;return}
+    if(score(t)>score(o)){kill.add(o.id);seen[k]=t} else kill.add(t.id);
+  });
+  if(kill.size) S.tasks=S.tasks.filter(t=>!kill.has(t.id));
+  if(!todayTasks().length) buildTodayPlan();
+}
+function planMinutes(){
+  const ts=todayTasks();
+  return ts.reduce((a,t)=>a+((t.status==='done'||t.status==='skipped')?0:t.target),0);
+}
+function taskProgress(t){
+  const filled=(t.stages||[]).filter(s=>s.text&&s.text.trim()).length;
+  return filled+'/'+t.stages.length;
+}
+function currentStage(t){
+  const idx=t.stages.findIndex(s=>!s.text||!s.text.trim());
+  return idx<0?t.stages.length-1:idx;
+}
+function taskStatusLabel(t){
+  if(t.status==='done') return '已完成';
+  if(t.status==='skipped') return '已跳过';
+  if(t.stages.some(s=>s.text&&s.text.trim())) return '进行中';
+  return '待开始';
+}
+
+/* ============ 6. 路由与通用渲染 ============ */
+function setView(v,opt){
+  UI.view=v;
+  if(opt&&opt.mod!==undefined) UI.pracMod=opt.mod;
+  if(opt&&opt.taskId!==undefined) UI.taskId=opt.taskId;
+  if(opt&&opt.stage!==undefined) UI.stage=opt.stage;
+  if(opt&&opt.hintLevel!==undefined) UI.hintLevel=opt.hintLevel;
+  render();
+  try{ history.replaceState(null,'','#'+v) }catch(e){}
+}
+const TITLES={home:'今日',practice:'练习',review:'复习',me:'我的'};
+function render(){
+  const app=$('#app');
+  $('#tbTitle').textContent=TITLES[UI.view]||'今日';
+  $('#tbSub').textContent = UI.view==='home'? (fmtDate(todayStr())+' · '+paceLabel()) : '';
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===UI.view));
+  if(UI.view==='home') app.innerHTML=viewHome();
+  else if(UI.view==='practice') app.innerHTML=viewPractice();
+  else if(UI.view==='review') app.innerHTML=viewReview();
+  else app.innerHTML=viewMe();
+  if(UI.view==='practice'&&UI.taskId) bindEditor();
+}
+function paceLabel(){
+  const p=S.settings.pace;
+  return p==='light'?'轻量日':p==='custom'?'自定义':'标准日';
+}
+function streakDays(){
+  let n=0;
+  for(let i=0;i<40;i++){
+    const d=new Date(Date.now()-i*DAY),ds=todayStr(d);
+    const done=S.tasks.some(t=>t.date===ds&&(t.status==='done'||t.stages.some(s=>s.text&&s.text.trim())));
+    if(done) n++; else if(i>0) break;
+  }
+  return n;
+}
+function weekDone(){
+  const d7=recentDates(7);
+  return S.tasks.filter(t=>d7.includes(t.date)&&t.status==='done').length;
+}
+function dueReviewCount(){
+  return S.favs.filter(f=>f.status!=='known').length;
+}
+function aiLeft(){
+  const d=todayStr();
+  if(S.aiUsed.d!==d){S.aiUsed={d,n:0}}
+  return Math.max(0,(S.settings.aiLimit||0)-S.aiUsed.n);
+}
+
+/* ============ 7. 今日 ============ */
+function viewHome(){
+  const ts=todayTasks();
+  if(!ts.length) buildTodayPlan();
+  const list=todayTasks();
+  const planMin=planMinutes();
+  const target=S.settings.minutes;
+  const openLong=S.tasks.find(t=>['task2','task1a','task1g'].includes(t.mod)&&t.status!=='done'&&t.status!=='skipped'&&t.stages.some(s=>s.text&&s.text.trim()));
+  const recs=pickReview(3);
+  return `
+  <div class="hero">
+    <div class="row between">
+      <div>
+        <h2>${greet()}，今天练 ${Math.max(15,target)} 分钟</h2>
+        <div class="meta">${paceLabel()} · 计划 ${planMin} 分钟 · 目标 ${Math.max(15,target)} 分钟 · ${S.settings.exam==='academic'?'雅思学术类':'雅思培训类'}</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${streakDays()}</b><span>连续天数</span></div>
+      <div class="stat"><b>${weekDone()}</b><span>近7天完成</span></div>
+      <div class="stat"><b>${dueReviewCount()}</b><span>待复习</span></div>
+    </div>
+  </div>
+  ${openLong?`<div class="card tight row between" style="margin-top:12px">
+      <div class="grow">
+        <div class="tiny muted">继续未完成的长任务</div>
+        <div class="bold small">${MOD_LABEL[openLong.mod]} · ${esc((getQ(openLong.qid)||{}).zh||'')}</div>
+      </div>
+      <button class="btn sm" data-act="open-task" data-id="${openLong.id}">继续</button>
+    </div>`:''}
+  <div class="card">
+    <div class="row between" style="margin-bottom:4px">
+      <div class="section-title" style="margin:0"><span class="bar"></span>今日任务</div>
+      <button class="btn sm ghost" data-act="replan">重新安排</button>
+    </div>
+    ${list.length?list.map(t=>{
+      const q=getQ(t.qid)||{};
+      const done=t.status==='done', skipped=t.status==='skipped';
+      return `<div class="task ${done?'done':(t.status==='active'||t.stages.some(s=>s.text&&s.text.trim())?'active':'')}" ${done||skipped?`data-act="open-task" data-id="${t.id}" style="cursor:pointer"`:''}>
+        <div class="kind ${WRITE_MODS.indexOf(t.mod)>=0?'w':''}">${MOD_SHORT[t.mod]||'练'}</div>
+        <div class="grow">
+          <h4>${MOD_LABEL[t.mod]} <span class="pill">${t.target} 分钟</span> ${done?'<span class="pill brand">已完成</span>':''}${skipped?'<span class="pill">已跳过</span>':''}</h4>
+          <div class="qt">${esc(q.en||q.zh||'')}</div>
+          <div class="tiny muted" style="margin-top:3px">${done?'':(t.stages.length>1?('进度 '+taskProgress(t)+' · '):'')}${esc(q.t||'')}题 · ${esc(t.stages[currentStage(t)]?t.stages[currentStage(t)].label:'')}</div>
+        </div>
+        ${done||skipped?`<button class="btn sm ghost go" data-act="open-task" data-id="${t.id}">查看</button>`:`<button class="btn sm ${t.stages.some(s=>s.text&&s.text.trim())?'':'ghost'} go" data-act="open-task" data-id="${t.id}">${t.stages.some(s=>s.text&&s.text.trim())?'继续':'开始'}</button>`}
+      </div>`;
+    }).join(''):'<div class="empty">今天没有安排，点「重新安排」或去练习页自选。</div>'}
+    <div class="tiny muted" style="margin-top:6px">没做完不会累积成逾期任务；草稿会保留，下次接着写。${planMin<target-4?'计划时间偏短：可以再去练习页加一题，或把时间留给复习（约 5—10 分钟）。':''}</div>
+  </div>
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>今日复习</div>
+    ${recs.length?recs.map(f=>`<div class="list-item"><div class="grow"><div class="small bold">${esc(f.original).slice(0,60)}</div><div class="tiny muted">${esc(f.tag||'表达')} · ${esc(f.reason||'').slice(0,42)}</div></div><button class="btn sm ghost" data-act="review-one" data-id="${f.id}">练</button></div>`).join(''):'<div class="empty">还没有收藏。练习反馈里点「收藏」就会出现在这里。</div>'}
+  </div>
+  <div class="card tight">
+    <div class="row between">
+      <div class="tiny muted">AI 批改额度（本机计数）</div>
+      <div class="tiny">${S.settings.api.url?'已接入接口 · 今日剩余 '+aiLeft()+' 次':'手动模式，不消耗额度'}</div>
+    </div>
+  </div>`;
+}
+function greet(){const h=new Date().getHours();return h<11?'早上好':h<18?'下午好':'晚上好'}
+function pickReview(n){
+  const pool=S.favs.filter(f=>f.status!=='known');
+  const weak=pool.filter(f=>f.status==='weak');
+  const rest=pool.filter(f=>f.status!=='weak');
+  return weak.concat(rest).slice(0,n||3);
+}
+
+/* ============ 8. 练习 ============ */
+function viewPractice(){
+  if(UI.taskId){
+    const t=S.tasks.find(x=>x.id===UI.taskId);
+    if(!t){UI.taskId=null;return viewPractice()}
+    return practiceSession(t);
+  }
+  return practicePicker();
+}
+function practicePicker(){
+  const byMod=mod=>({count:S.bank.filter(q=>q.m===mod).length,used:S.bank.filter(q=>q.m===mod&&q.used>0).length});
+  const modCard=(mod,name,desc)=>{
+    const c=byMod(mod);
+    return `<div class="card tight" style="cursor:pointer" data-act="start-mod" data-mod="${mod}">
+      <div class="row between">
+        <div class="grow">
+          <div class="bold small">${name}</div>
+          <div class="tiny muted">${desc}</div>
+          <div class="tiny muted" style="margin-top:4px">题库 ${c.count} 题 · 已练 ${c.used}</div>
+        </div>
+        <span class="chev muted">›</span>
+      </div>
+    </div>`;
+  };
+  const todayAct=S.tasks.filter(t=>t.status!=='done'&&t.status!=='skipped'&&t.stages.some(s=>s.text&&s.text.trim()));
+  return `
+  <div class="chips" style="margin-bottom:12px">
+    <span class="chip on">${S.settings.exam==='academic'?'雅思学术类':'雅思培训类'}</span>
+    <span class="chip">${S.settings.level==='uncertain'?'中等偏基础':S.settings.level==='basic'?'基础':S.settings.level==='mid'?'中等':'进阶'}</span>
+    <button class="chip ghost" data-act="go" data-view="me">设置里可调整 ›</button>
+  </div>
+  ${todayAct.length?`<div class="banner info">你有 ${todayAct.length} 个进行中的练习，建议先继续：<b>${MOD_LABEL[todayAct[0].mod]}</b> <button class="btn sm soft" data-act="open-task" data-id="${todayAct[0].id}" style="margin-left:6px">继续</button></div>`:''}
+  <div class="card tight" data-act="addq-open" style="cursor:pointer;border-style:dashed;border-color:#bfe3de;background:#fbfdfd">
+    <div class="row between">
+      <div class="grow"><div class="bold small">＋ 添加我自己的题目</div>
+        <div class="tiny muted">今天想练什么就加什么：选题型→选分类→加入题库并直接开始（已自建 ${S.bank.filter(q=>q.source==='user').length} 题）</div></div>
+      <span class="chev muted">›</span>
+    </div>
+  </div>
+  <div class="section-title"><span class="bar"></span>口语</div>
+  ${modCard('p1','Part 1 短回答','日常小问题：直接回答＋原因＋例子（3 分钟）')}
+  ${modCard('p2','Part 2 长回答','话题卡：写提纲，再组织成完整叙述（可分两天）')}
+  ${modCard('p3','Part 3 深入讨论','抽象问题：观点＋理由＋例子＋补充或对比')}
+  ${modCard('free','自由话题','按你的学习/工作需求自定义题目')}
+  <div class="section-title" style="margin-top:16px"><span class="bar"></span>写作</div>
+  ${modCard(S.settings.exam==='general'?'task1g':'task1a',S.settings.exam==='general'?'Task 1 小作文 · 书信':'Task 1 小作文 · 图表','两天模式：先概述与提纲，再写细节段（20 分钟量）')}
+  ${modCard('task2','Task 2 大作文','三天模式：提纲、主体段、全文整合（40 分钟量）')}
+  ${modCard('trans','中译英','2—4 句短段落：检查原意、语法与连贯')}
+  ${modCard('para','逻辑段落','观点 → 原因 → 例子 → 回扣，一段一条链')}
+  <div class="card tight" style="margin-top:12px">
+    <div class="tiny muted">说明：本应用以「文字作答 + 反馈」训练内容与组织，不评判发音，也不给官方分数。看完反馈后请大声说一遍。</div>
+  </div>`;
+}
+function practiceSession(t){
+  const q=getQ(t.qid)||{};
+  const stageIdx=Math.min(UI.stage||0,t.stages.length-1);
+  const stage=t.stages[stageIdx];
+  const pre=t.stages.slice(0,stageIdx);
+  const isSpeak=SPEAK_MODS.includes(t.mod);
+  const hintOpen=(function(){
+    if(t.hintOpen&&typeof t.hintOpen==='object') return {d:!!t.hintOpen.d,o:!!t.hintOpen.o,k:!!t.hintOpen.k};
+    const d=typeof t.hintLevel==='number'?t.hintLevel:(S.settings.hintDefault||0);
+    return {d:d>=1,o:d>=2,k:d>=3};
+  })();
+  const fb=S.feeds.filter(f=>f.taskId===t.id).sort((a,b)=>b.at-a.at)[0];
+  return `
+  <div class="row between" style="margin-bottom:10px">
+    <button class="btn sm ghost" data-act="close-task">‹ 返回</button>
+    <div class="row" style="gap:6px">
+      <span class="pill brand">${MOD_LABEL[t.mod]}</span>
+      <span class="pill">${t.target} 分钟</span>
+      <span class="pill">${taskStatusLabel(t)}</span>
+    </div>
+  </div>
+
+  <div class="qbox">
+    ${q.table?`<div class="bold small" style="margin-bottom:6px">${esc(q.table.title)}</div>
+      <table class="table"><thead><tr>${q.table.cols.map(c=>'<th>'+esc(c)+'</th>').join('')}</tr></thead>
+      <tbody>${q.table.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')}</tbody></table>
+      <div class="tiny muted" style="margin-top:6px">数据来自题目本身，批改时只依据此表，不补充外部数据。</div>`:''}
+    ${q.en?`<div class="en">${esc(q.en)}</div>`:''}
+    ${q.bullets?`<ul class="bullets">${q.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')}</ul>`:''}
+    ${q.zh?`<div class="zh" style="display:${isSpeak?'none':'block'};margin-top:8px">${esc(q.zh)}</div>`:''}
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+      ${isSpeak?`<button class="btn sm ghost" data-act="toggle-zh">中文释义</button>`:''}
+      ${isSpeak?`<button class="btn sm ghost" data-act="speak-out">朗读题目</button>`:''}
+      <button class="btn sm ghost" data-act="change-q">换一道题</button>
+      <span class="tiny muted">建议 ${t.target} 分钟 · 已写 ${wordCount(t.stages.map(s=>s.text).join(' '))} 词</span>
+    </div>
+  </div>
+
+  ${t.stages.length>1?`<div class="chips" style="margin:12px 0 4px">
+    ${t.stages.map((s,i)=>`<button class="chip ${i===stageIdx?'on':''}" data-act="switch-stage" data-i="${i}">${esc(s.label)}${s.text&&s.text.trim()?' ✓':''}</button>`).join('')}
+  </div>
+  <div class="tiny muted" style="margin-bottom:8px">${t.mod==='task2'?'大作文可分 2—3 天完成：第二天打开能看到题目、提纲和已写段落；顺序不强制。':t.mod==='p2'?'长回答建议先写提纲，再展开叙述。':'分阶段写作，写完一段再来一段。'}</div>`:''}
+
+  ${pre.length?pre.map((s,i)=>`<div class="card tight" style="margin-bottom:8px">
+      <div class="row between"><div class="tiny muted">${esc(s.label)}（前序内容，可编辑）</div>
+      <button class="btn sm ghost" data-act="switch-stage" data-i="${i}">改这段</button></div>
+      <div class="small" style="white-space:pre-wrap;margin-top:6px;color:var(--ink2);max-height:110px;overflow:auto">${esc(s.text).slice(0,600)}</div>
+    </div>`).join(''):''}
+
+  <div class="hintstack" style="margin-bottom:10px">
+    ${hintBlock(q,hintOpen,t)}
+  </div>
+
+  <div class="card" style="padding:12px">
+    <div class="row between" style="margin-bottom:7px">
+      <div class="bold small">${esc(stage.label)} · 用英文写</div>
+      <div class="tiny muted" id="wc">${wordCount(stage.text)} 词</div>
+    </div>
+    <textarea id="editor" data-stage="${stageIdx}" placeholder="${isSpeak?'先用完整句子写下来：直接回答 + 原因 + 例子…':'先写完，再回头看哪里可以更自然…'}">${esc(stage.text)}</textarea>
+    <div class="row between" style="margin-top:8px;flex-wrap:wrap;gap:6px">
+      <div class="row" style="gap:6px">
+        <button class="btn sm ghost" data-act="dictate">🎙 语音输入</button>
+        <button class="btn sm ghost" data-act="save-now">保存草稿</button>
+        ${isSpeak?'<button class="btn sm ghost" data-act="hide-text">隐藏文字</button>':''}
+      </div>
+      <div class="tiny muted" id="edState">已保存到本机</div>
+    </div>
+  </div>
+
+  <div class="btnrow" style="margin:10px 0 4px">
+    <button class="btn grow" data-act="get-feedback">批改</button>
+    <button class="btn ghost" data-act="mark-stage">${stageIdx<t.stages.length-1?'这一段完成，下一段':'标记完成'}</button>
+  </div>
+  ${stageIdx<t.stages.length-1?'':`<div class="tiny muted" style="margin-top:4px">写完反馈后，建议对照优化版大声说一遍（不录音、不评分）。</div>`}
+
+  ${fb?feedbackPanel(fb,t):''}
+  <div class="card tight" style="margin-top:12px">
+    <div class="tiny muted">草稿自动保存在本机。清理浏览器数据、换浏览器或换设备都可能丢失未同步内容，重要内容请到「我的」导出 JSON。</div>
+  </div>`;
+}
+function hintBlock(q,hintOpen,t){
+  const h=q.h||{};
+  const o=hintOpen||{d:false,o:false,k:false};
+  const rows=[];
+  rows.push(`<div class="hint ${o.d?'':'lock'}">
+    <div class="h"><span class="pill brand">方向提示</span><button class="btn sm ghost" data-act="hint" data-k="d">${o.d?'收起':'展开'}</button></div>
+    ${o.d?`<div class="body">${esc(h.d||'先判断题目问的是观点、原因还是比较，再决定结构。')}</div>`:'<div class="body tiny muted">先自己想一想，实在没思路再展开。和下面两块各自独立。</div>'}
+  </div>`);
+  rows.push(`<div class="hint ${o.o?'':'lock'}">
+    <div class="h"><span class="pill">中文提纲</span><button class="btn sm ghost" data-act="hint" data-k="o">${o.o?'收起':'展开'}</button></div>
+    ${o.o?`<div class="body"><ol>${(h.o||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ol></div>`:'<div class="body tiny muted">展开后是中文思路，不要照抄成英文。</div>'}
+  </div>`);
+  rows.push(`<div class="hint ${o.k?'':'lock'}">
+    <div class="h"><span class="pill acc">关键词 / 句式</span><button class="btn sm ghost" data-act="hint" data-k="k">${o.k?'收起':'展开'}</button></div>
+    ${o.k?`<div class="body">${(h.k||[]).map(x=>'<code style="background:#f2f6f7;padding:1px 5px;border-radius:5px;font-size:12.5px">'+esc(x)+'</code>').join(' ')}
+      <div class="tiny muted" style="margin-top:6px">用这些词自己造句，不要拼成模板。</div></div>`:'<div class="body tiny muted">这一块只给词和句式，句子仍然要你自己写。</div>'}
+  </div>`);
+  const n=[o.d?1:0,o.o?1:0,o.k?1:0].reduce((a,b)=>a+b,0);
+  return rows.join('')+`<div class="tiny muted" style="margin-top:6px">三块提示各自展开，互不影响；已展开 ${n} 块${n>0?'（记录里会标注用过提示）':''}</div>`;
+}
+
+/* ============ 8b. 自建题目 ============ */
+function addQSubs(mode){
+  return mode==='speak'
+    ? [['p1','Part 1 短回答'],['p2','Part 2 长回答'],['p3','Part 3 深入讨论'],['free','自由话题']]
+    : [[S.settings.exam==='general'?'task1g':'task1a', S.settings.exam==='general'?'Task 1 小作文 · 书信':'Task 1 小作文 · 图表'],
+       ['task2','Task 2 大作文'],['trans','中译英'],['para','逻辑段落']];
+}
+function readAddQ(){
+  const a=UI.addQ||(UI.addQ={mode:'speak',sub:'p1',topic:'',en:'',zh:''});
+  const g=id=>{const e=$('#'+id);return e?e.value:null};
+  const v=g('aqEn'), z=g('aqZh'), t=g('aqTopic'), s=g('aqSub');
+  if(v!=null) a.en=v;
+  if(z!=null) a.zh=z;
+  if(t!=null) a.topic=t;
+  if(s!=null) a.sub=s;
+  return a;
+}
+function openAddQ(){
+  const a=UI.addQ||(UI.addQ={mode:'speak',sub:'p1',topic:'',en:'',zh:''});
+  const subs=addQSubs(a.mode);
+  if(!subs.some(x=>x[0]===a.sub)) a.sub=subs[0][0];
+  const topics=['日常','学习','工作','学术','科技','环境','社会','文化','人物','地点','经历','健康','我的题目'];
+  $('#sheet').innerHTML=`
+    <div class="head"><div class="grow"><div class="bold">添加我自己的题目</div><div class="tiny muted">加入题库后可反复练，也能在记录里看到</div></div>
+      <button class="btn sm ghost" data-act="close-modal">关闭</button></div>
+    <div class="card">
+      <div class="field"><label>1. 选择模块</label>
+        <div class="seg">
+          <button class="${a.mode==='speak'?'on':''}" data-act="addq-mod" data-m="speak">口语</button>
+          <button class="${a.mode==='write'?'on':''}" data-act="addq-mod" data-m="write">写作</button>
+        </div>
+      </div>
+      <div class="field"><label>2. 选择分类（按分类的练习页面开始）</label>
+        <select id="aqSub">${subs.map(([k,l])=>`<option value="${k}" ${a.sub===k?'selected':''}>${l}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>3. 主题</label>
+        <select id="aqTopic">${topics.map(t=>`<option ${a.topic===t?'selected':''}>${t}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>4. 题目（英文题干，必填）</label>
+        <textarea id="aqEn" style="min-height:96px" placeholder="${a.mode==='speak'?'例如：Describe a book you recently read. / Do you prefer mornings or evenings?':'例如：Some people think … Discuss both views and give your own opinion.'}">${esc(a.en||'')}</textarea>
+      </div>
+      <div class="field"><label>5. 中文释义 / 中文原文（可选）</label>
+        <textarea id="aqZh" style="min-height:64px" placeholder="口语题填中文释义；中译英题把中文原文放这里，英文题干可留空改为从中文生成">${esc(a.zh||'')}</textarea>
+      </div>
+      <div class="btnrow">
+        <button class="btn grow" data-act="addq-save">加入题库并开始练习</button>
+      </div>
+      <div class="tiny muted" style="margin-top:8px">口语题不评分发音；写作题按所选分类的流程批改（Task 2 仍是三天模式）。</div>
+    </div>`;
+  $('#modal').classList.add('on');
+}
+
+/* ============ 9. 编辑器绑定与当前任务 ============ */
+function currentTask(){return S.tasks.find(x=>x.id===UI.taskId)||null}
+function curStage(){
+  const t=currentTask(); if(!t) return null;
+  return t.stages[Math.min(UI.stage||0,t.stages.length-1)];
+}
+function bindEditor(){
+  const ed=$('#editor'); if(!ed) return;
+  const paintCount=()=>{const wc=$('#wc');if(wc)wc.textContent=wordCount(ed.value)+' 词'};
+  ed.addEventListener('input',()=>{
+    const t=currentTask(); if(!t) return;
+    const st=t.stages[+ed.dataset.stage]; if(!st) return;
+    st.text=ed.value;
+    if(t.status==='pending'||t.status==='active') t.status='active';
+    paintCount();
+    const es=$('#edState'); if(es) es.textContent='正在保存…';
+    save();
+    clearTimeout(ed._sv);
+    ed._sv=setTimeout(()=>{const e2=$('#edState');if(e2)e2.textContent='已保存到本机'},520);
+  });
+}
+
+/* ============ 10. 本机快速检查（规则版，不联网） ============ */
+function quickCheck(text,mod){
+  const t=String(text||'');
+  const issues=[],notes=[];
+  const add=(type,original,suggestion,reason)=>{if(issues.length<8&&original)issues.push({type,original,suggestion,reason})};
+  const trim=s=>s.length>90?s.slice(0,90)+'…':s;
+  const hit=(re)=>re.test(t);
+
+  if(/[\u4e00-\u9fa5]/.test(t)) add('grammar',(t.match(/[\u4e00-\u9fa5]{1,6}/)||[''])[0],'译成英文后再提交','提交内容应全部为英文，中英混排会影响判断');
+  if(/[，。；：！？、]/.test(t)) add('grammar',(t.match(/[，。；：！？、]/)||[''])[0],'换成英文标点','英文使用 , . ; : ? !，且逗号后要空格');
+  if(/(^|[.!?]\s+)([a-z])/.test(t)) add('grammar','句首小写','首字母大写','每句开头首字母需大写');
+  if(/(^|\s)i(\s|'|$)/.test(t)) add('grammar','i ...','I ...','英语中第一人称代词 I 必须大写');
+  if(/\s+[,.;:!?]/.test(t)) add('grammar','标点前有空格','去掉标点前的空格','英文标点紧贴前一个词');
+  if(/[,.;:!?][A-Za-z]/.test(t)) add('grammar','标点后缺空格','加一个空格','标点后需空格再写下一个词');
+  if(/\bi am agree\b/i.test(t)) add('grammar','I am agree','I agree','agree 是动词，不用 be 动词');
+  if(/\b(am|is|are|was|were)\s+(prefer|study|think|agree|like|want|need|hope|go|come|make|feel like)\b/i.test(t)){
+    const mm=t.match(/\b(am|is|are|was|were)\s+(prefer|study|think|agree|like|want|need|hope|go|come|make)\b/i);
+    add('grammar',mm[0],mm[2]+'（按人称变形）','be 动词不能直接跟实义动词原形，去掉 am/is/are 或改成进行时');
+  }
+  if(/\b(people|they|we)\s+thinks\b/i.test(t)) add('grammar','people thinks','people think','复数主语谓语不加 -s');
+  if(/\b(he|she|it)\s+don't\b/i.test(t)) add('grammar',"he/she don't","he/she doesn't",'第三人称单数用 doesn\'t');
+  if(/\bthere is (many|a lot of|several|two|three)\b/i.test(t)) add('grammar','there is many…','there are many…','复数名词用 there are');
+  if(/\b(informations|advices|researches|equipments|furnitures|homeworks|knowledges)\b/i.test(t)) add('grammar',(t.match(/\b(informations|advices|researches|equipments|furnitures|homeworks|knowledges)\b/i)||[''])[0],'information / advice / research …','这些是不可数名词，不加 -s');
+  if(/\balot\b/i.test(t)) add('grammar','alot','a lot','两个词分开写');
+  if(/according to my opinion/i.test(t)) add('grammar','according to my opinion','in my opinion','固定搭配是 in my opinion');
+  if(/discuss about/i.test(t)) add('grammar','discuss about','discuss','discuss 是及物动词，不加 about');
+  if(/in the other hand/i.test(t)) add('grammar','in the other hand','on the other hand','固定搭配是 on the other hand');
+  if(/can able to|can be able to/i.test(t)) add('grammar','can able to','can / be able to','情态动词不叠加');
+  if(/I (very|very much) like/i.test(t)) add('natural','I very like…','I really like…','very 不直接修饰动词');
+  if(/\b(stuck in my (work|study)|always stuck)\b/i.test(t)) add('natural','I always stuck in my work','I often feel stuck when I am working on something difficult','这里需要 be/feel + stuck 表示状态；补上情境让语义完整');
+  if(/in my opinion,? i think/i.test(t)) add('natural','In my opinion, I think…','In my opinion, …','两个立场短语重复，删掉一个');
+  if(/\bmore and more\b/i.test(t)&&(t.match(/more and more/gi)||[]).length>1) add('natural','more and more 重复','换用 increasingly / a growing number of','同一表达反复出现会让语言显得单调');
+
+  // 句子层面的观察
+  const sents=(t.match(/[^.!?]+[.!?]?/g)||[]).map(s=>s.trim()).filter(Boolean);
+  const long=sents.find(s=>wordCount(s)>38);
+  if(long) add('natural',trim(long),'拆成两句','单句过长会丢失主语与逻辑关系，拆开后更清晰');
+  if(t.trim()&&/[A-Za-z0-9]$/.test(t.trim())&&wordCount(t)>6) add('natural','（结尾）','补上句号','完整段落结尾要有终止标点');
+  const words=(t.toLowerCase().match(/[a-z']{4,}/g)||[]);
+  const cnt={}; words.forEach(w=>cnt[w]=(cnt[w]||0)+1);
+  const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  if(top&&cnt[top]>=5&&words.length>40) add('upgrade','重复使用 '+top,'换一个同义表达','高频重复同一个词会拉低词汇分');
+
+  // 内容与逻辑（提醒式，不做判定）
+  const wc=wordCount(t);
+  if(mod==='trans'&&wc>0&&wc<8) notes.push('译文字数偏少，检查是否漏掉了中文里的某一句。');
+  if(['p1','p3','free','p2'].includes(mod)&&wc>0){
+    if(!/(because|since|so that|for example|for instance|such as)/i.test(t)) notes.push('没有看到原因或例子：口语回答通常需要「原因 + 一个具体例子」，否则容易显得空。');
+    if(mod==='p1'&&sents.length>=1&&!sents[0].match(/^(yes|no|i |well|it |that )/i)) notes.push('开头可以更直接：先给答案，再解释。');
+  }
+  if(mod==='para'){
+    if(!/(for example|for instance|such as|take .* as an example)/i.test(t)) notes.push('段落里没有具体例子，论证可能停在抽象判断。');
+    if(!/(therefore|as a result|this means|which is why|so )/i.test(t)) notes.push('缺少回扣句：例子和观点之间需要用一句话连起来。');
+  }
+  if(mod==='task2'){
+    if(!/\b(however|although|while|on the other hand|critics|opponents)\b/i.test(t)) notes.push('没有处理对立面：Task 2 高分段落通常要有一句让步或对比。');
+    if(/\b(everyone|always|never|all people|nobody)\b/i.test(t)) notes.push('出现了绝对化表达（everyone / always / never），建议改成 most people / tends to。');
+  }
+  if(['task1a','task1g'].includes(mod)){
+    if(mod==='task1a'&&/(because|due to|reason|this is why)/i.test(t)) notes.push('Task 1 只描述数据，不解释原因；把因果句删掉。');
+    if(mod==='task1a'&&!/\b(overall|in general|generally)\b/i.test(t)) notes.push('缺少概述句（overall …），Task 1 需要有清晰的 overview。');
+    if(mod==='task1g'&&!/^(dear|hi|hello)/i.test(t.trim())) notes.push('书信缺少称呼（Dear …）。');
+  }
+  return {issues:issues.slice(0,5),notes:notes.slice(0,3),wc,sentences:sents.length};
+}
+
+/* ============ 11. 批改提示词 & 手动模式 ============ */
+function buildPrompt(t,stageIdx){
+  const q=getQ(t.qid)||{};
+  const st=t.stages[stageIdx];
+  const mode=S.settings.exam==='academic'?'雅思学术类':'雅思培训类';
+  const taskType={p1:'雅思风格口语 Part 1（短回答）',p2:'雅思风格口语 Part 2（话题卡长回答）',p3:'雅思风格口语 Part 3（深入讨论）',free:'自由口语话题',
+    trans:'中译英练习',para:'逻辑段落练习',task2:'雅思 Task 2 大作文',task1a:'雅思学术类 Task 1 图表描述',task1g:'雅思培训类 Task 1 书信'}[t.mod]||'英语练习';
+  const data=q.table?('\n题目数据表：'+q.table.title+'｜列：'+q.table.cols.join(' / ')+'｜行：'+q.table.rows.map(r=>r.join(' / ')).join('；')):'';
+  const stageAsk = st.key==='outline'
+    ? '【本阶段是提纲】先只检查提纲，不要按整篇文章评价：是否回应了题目的每一问、立场是否明确、每个主体段中心句是否只讲一件事、理由到结论有没有跳步、段落之间有无重复。'
+    : st.key==='body'
+    ? '【本阶段是主体段】重点看段落内部：主题句 → 解释 → 例子 → 回扣 是否完整；例子有没有具体细节、是否真的支持理由；有没有把例子写成泛泛而谈。'
+    : st.key==='full'
+    ? '【本阶段是全文】从审题、结构、论证、词汇、语法五个方面给反馈，并明确指出最影响可读性的一处问题。'
+    : st.key==='plan'
+    ? '【本阶段是 Task 1 提纲/概述】重点检查：概述句（overall）有没有抓住主要趋势或最突出的差异；有没有逐格念表；有没有解释原因。'
+    : st.key==='detail'
+    ? '【本阶段是 Task 1 细节段】重点检查：数据是否与题表一致、单位与年份有没有写错、比较结构（while / whereas / compared with）是否清楚。'
+    : '';
+  return [
+'你是一位严格但克制的英语写作/口语教练。请只依据下面给出的题目、数据和学生的原文批改，不要虚构学生没写过的经历或事实。',
+'',
+'【练习类型】'+taskType+'（'+mode+'）',
+'【题目】'+(q.en||q.zh||'')+(q.zh&&q.en?'\n【中文】'+q.zh:'')+data,
+'【当前阶段】'+st.label,
+'【学生原文】',
+'"""',
+st.text||'(空)',
+'"""',
+'',
+'【批改要求】',
+'1. 先判断是否回应了题目、有没有遗漏关键信息（一两句，直接说结论）。',
+'2. 按雅思评分标准给这段答案一个分数：写作按 Task Response/Coherence&Cohesion/Lexical Resource/Grammatical Range&Accuracy 四项，口语按 Fluency/Lexical/Grammar/Pronunciation（文字稿不评发音）；给总分 band（0—9，步长 0.5）和一句中文说明为什么是这一档。只作练习参考，不是官方成绩。',
+'3. 只挑最重要的 3—5 处语言问题。每条都要区分类型：grammar（明确语法/用词错误）、natural（语法没错但不自然）、upgrade（原句可接受，提供升级表达）。不要把个人表达习惯或所有简单句都判错。这三类必须严格区分，不要同一处既算 grammar 又算 natural。',
+'4. 每条给：原句片段、修改后、为什么要改（一句中文）。',
+'5. 指出一个最值得改进的内容或逻辑问题（观点是否明确、理由与观点是否跳步、例子是否支撑理由、是否重复、是否把未证实观点写成绝对事实）。',
+'6. 给一版保留学生原意的自然表达（不要重写成另一篇文章，不要添加学生没有的事实）。',
+'7. 再给一版「高分表达」：在保留原意的前提下把词汇与句式提升到 7.5 分以上水平，长度控制在原文的 1.2 倍以内，不要堆砌难词。',
+'8. 给 1—2 个可以迁移到其他题目的表达（英文 + 一句中文说明用法）。',
+'9. 给 1 个可以继续展开的追问。',
+'10. 如果原文含义不清，先写出你的一种可能理解，再给建议。',
+stageAsk,
+(t.mod==='task1a'?'11. 只依据给定数据表，不得补充或推测表中没有的数据；不解释原因。':''),
+(t.mod==='task1g'?'11. 检查书信格式（称呼、目的、要点覆盖、结束语）与语气是否匹配收信人。':''),
+(['p1','p2','p3','free'].includes(t.mod)?'11. 这是文字稿，不评价发音。':'11. 不给官方分数；band 只作练习参考。'),
+'',
+'【输出格式】只输出一个 JSON 对象，不要额外解释：',
+'{"complete":"完成情况结论","band":"6.0","bandNote":"一句中文说明为什么给这个分数","issues":[{"type":"grammar|natural|upgrade","original":"原句片段","suggestion":"修改后","reason":"中文原因"}],"logic":"一个内容/逻辑问题 + 修改方向","rewrite":"保留原意的自然版本","highScore":"高分表达版本","chunks":[{"en":"可迁移表达","note":"中文说明"}],"followup":"一个追问"}'
+  ].filter(Boolean).join('\n');
+}
+/* 提示词可改：默认用 buildPrompt 生成，用户改过的按「模块|阶段」记住 */
+function promptKey(t,i){return t.mod+'|'+((t.stages[i]||{}).key||'0')}
+function promptTpl(){ if(!S.settings.promptTpl||typeof S.settings.promptTpl!=='object') S.settings.promptTpl={}; return S.settings.promptTpl }
+function promptIsCustom(t,i){return !!(promptTpl()[promptKey(t,i)])}
+function promptFor(t,i){return promptTpl()[promptKey(t,i)]||buildPrompt(t,i)}
+function parseFeedback(raw){
+  const out={complete:'',band:'',bandNote:'',issues:[],logic:'',rewrite:'',highScore:'',chunks:[],followup:'',raw:'',source:'manual'};
+  if(!raw||!raw.trim()) return out;
+  let obj=null;
+  const s=raw.indexOf('{'), e=raw.lastIndexOf('}');
+  if(s>=0&&e>s){ try{obj=JSON.parse(raw.slice(s,e+1))}catch(err){obj=null} }
+  if(obj&&(obj.issues||obj.complete||obj.rewrite)){
+    out.complete=String(obj.complete||'');
+    out.band=String(obj.band==null?'':obj.band);
+    out.bandNote=String(obj.bandNote||'');
+    out.logic=String(obj.logic||'');
+    out.rewrite=String(obj.rewrite||'');
+    out.highScore=String(obj.highScore||'');
+    out.followup=String(obj.followup||'');
+    out.issues=(obj.issues||[]).map(x=>({
+      type:['grammar','natural','upgrade'].includes(x.type)?x.type:'natural',
+      original:String(x.original||''),suggestion:String(x.suggestion||''),reason:String(x.reason||'')
+    })).slice(0,6);
+    out.chunks=(obj.chunks||[]).map(x=>typeof x==='string'?{en:x,note:''}:{en:String(x.en||''),note:String(x.note||'')});
+    return out;
+  }
+  out.raw=raw;
+  return out;
+}
+function openFeedbackSheet(t,stageIdx){
+  const st=t.stages[stageIdx];
+  if(!st.text||!st.text.trim()){toast('先写一点内容再批改');return}
+  const prompt=promptFor(t,stageIdx);
+  const hasApi=!!(S.settings.api.url);
+  const fb=S.feeds.filter(f=>f.taskId===t.id).sort((a,b)=>b.at-a.at)[0];
+  $('#sheet').innerHTML=`
+    <div class="head"><div class="grow"><div class="bold">批改 · ${esc(st.label)}</div><div class="tiny muted">${MOD_LABEL[t.mod]} · ${wordCount(st.text)} 词</div></div><button class="btn sm ghost" data-act="close-modal">关闭</button></div>
+    <div class="card">
+      <div class="section-title"><span class="bar"></span>AI 批改</div>
+      <div class="tiny muted" style="margin-bottom:8px">${hasApi?'已配置接口，可直接批改（每次消耗 1 次额度，今日剩余 '+aiLeft()+' 次）。':'当前为手动模式：复制提示词到任意 AI，再把结果粘回来。不想手动就去「我的 → AI 批改」填地址和 Key。'}</div>
+      <div class="btnrow">
+        <button class="btn sm grow" data-act="copy-prompt" data-i="${stageIdx}">复制提示词</button>
+        <button class="btn sm ghost" data-act="${hasApi?'ai-run':'ai-need-key'}" data-i="${stageIdx}">直接批改${hasApi?'（1 次）':''}</button>
+        <button class="btn sm ghost" data-act="toggle-prompt">${UI.showPrompt?'收起提示词':'查看/改提示词'}</button>
+      </div>
+      ${hasApi?'':'<div class="btnrow" style="margin-top:6px"><button class="btn sm ghost block" data-act="ai-need-key" data-i="'+stageIdx+'">还没有 Key？点这里去填，填完就能一键批改</button></div>'}
+      ${UI.showPrompt?`<div class="field" style="margin-top:10px">
+        <label>提示词（可直接改；改了会记住，默认用返回的这份）</label>
+        <textarea id="promptBox" style="min-height:170px;font-size:12.5px;line-height:1.6">${esc(prompt)}</textarea>
+        <div class="btnrow" style="margin-top:8px">
+          <button class="btn sm ghost" data-act="prompt-save" data-i="${stageIdx}">保存我的改法</button>
+          <button class="btn sm ghost" data-act="prompt-reset" data-i="${stageIdx}">恢复默认</button>
+          <span class="tiny muted" style="align-self:center">${promptIsCustom(t,stageIdx)?'当前用的是你改过的版本':'当前是默认版本'}</span>
+        </div>
+      </div>`:''}
+      <div class="field" style="margin-top:12px">
+        <label>粘贴 AI 返回结果（支持 JSON，也支持整段文字）</label>
+        <textarea id="pasteFB" style="min-height:120px" placeholder="把 AI 的输出整段粘到这里…"></textarea>
+      </div>
+      <div class="btnrow">
+        <button class="btn block" data-act="save-paste" data-i="${stageIdx}">解析并保存反馈</button>
+      </div>
+      <div class="tiny muted" style="margin-top:6px">解析失败会原样保存，不会覆盖你已有的反馈；原文永远保留。</div>
+      ${fb?`<div class="tiny muted" style="margin-top:10px">已有 ${S.feeds.filter(f=>f.taskId===t.id).length} 条反馈记录，最新一条为 ${fmtTime(fb.at)}。</div>`:''}
+    </div>`;
+  $('#modal').classList.add('on');
+}
+
+/* ============ 12. 反馈展示 ============ */
+const TYPE_LABEL={grammar:'语法/用词错误',natural:'表达不自然',upgrade:'表达升级'};
+function feedbackPanel(fb,t){
+  const p=fb.parsed||{};
+  if(p.raw){
+    return `<div class="fb">
+      <div class="head"><span class="pill brand">反馈</span><span class="tiny muted">${fmtTime(fb.at)} · 原样文本</span>
+      <button class="btn sm ghost" style="margin-left:auto" data-act="flag-fb" data-id="${fb.id}">反馈不准确？</button></div>
+      <div class="small" style="white-space:pre-wrap">${esc(p.raw)}</div>
+      ${fb.flagged?'<div class="banner warn" style="margin-top:8px">已标记「反馈可能不准确」。原文和这条反馈都会保留。</div>':''}
+    </div>`;
+  }
+  const mode=UI.fbMode;
+  // 三个模块各自独立：只显示本模块对应的那类语言问题
+  const allow=mode==='basic'?['grammar']:mode==='natural'?['natural']:['upgrade'];
+  const all=(p.issues||[]);
+  const shown=all.filter(x=>allow.includes(x.type));
+  const hidden=all.filter(x=>!allow.includes(x.type));
+  const isSpeak=SPEAK_MODS.includes(t.mod);
+  const issueBlock=(title)=>`<div class="layer">
+      <h5>${title}（${shown.length} 条）</h5>
+      ${shown.length?shown.map(x=>`<div class="issue ${x.type==='grammar'?'gram':x.type==='natural'?'nat':'up'}">
+        <div class="row between"><span class="tiny muted">${TYPE_LABEL[x.type]}</span>
+        <button class="btn sm ghost" data-act="fav" data-fid="${fb.id}" data-i="${all.indexOf(x)}">收藏</button></div>
+        <div class="o">${esc(x.original)}</div><div class="s">${esc(x.suggestion)}</div><div class="r">${esc(x.reason)}</div>
+      </div>`).join(''):'<div class="tiny muted">这一类里没有需要改动的地方。</div>'}
+      ${hidden.length?`<div class="tiny muted" style="margin-top:6px">另有 ${hidden.length} 条属于「${TYPE_LABEL[hidden[0].type]}」，在其它模块里看。</div>`:''}
+    </div>`;
+  const finishBlock=`<div class="layer">
+      <div class="btnrow">
+        <button class="btn sm ghost" data-act="edit-back">我想自己改</button>
+        ${isSpeak?'<button class="btn sm soft" data-act="speak-cue">对照说一遍</button>':'<button class="btn sm ghost" data-act="get-feedback">再批改一次</button>'}
+      </div>
+    </div>`;
+  const basicBody=`
+    <div class="layer" style="border-top:0;margin-top:0;padding-top:0">
+      <h5>1 · 完成情况</h5>
+      <div class="small" style="white-space:pre-wrap">${esc(p.complete||'（未给出）')}</div>
+    </div>
+    <div class="layer">
+      <h5>2 · 内容与逻辑</h5>
+      ${p.band?`<div class="row" style="gap:8px;align-items:center;margin-bottom:8px">
+        <span class="pill brand" style="font-size:15px">雅思参考分 ${esc(p.band)}</span>
+        ${p.bandNote?`<span class="tiny muted" style="flex:1">${esc(p.bandNote)}</span>`:''}
+      </div>`:''}
+      <div class="small" style="white-space:pre-wrap">${esc(p.logic||'（未给出）')}</div>
+      <button class="btn sm ghost" style="margin-top:6px" data-act="fav-logic" data-fid="${fb.id}">把这条逻辑问题收藏</button>
+    </div>
+    ${issueBlock('3 · 语言问题：纠错')}
+    ${finishBlock}`;
+  const naturalBody=`
+    ${issueBlock('1 · 语言问题：不自然的地方')}
+    ${p.rewrite?`<div class="layer"><h5>2 · 保留原意的自然版本</h5><div class="rewrite">${esc(p.rewrite)}</div>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn sm soft" data-act="use-rewrite" data-fid="${fb.id}">写成我的修改稿</button>
+        ${isSpeak?'<button class="btn sm ghost" data-act="speak-text" data-fid="'+fb.id+'">朗读这一版</button>':''}
+      </div>
+      <div class="tiny muted" style="margin-top:6px">这是参考版本，不是唯一答案；意思准确、表达自然的其它写法同样成立。</div>
+    </div>`:'<div class="layer"><h5>2 · 保留原意的自然版本</h5><div class="tiny muted">这条反馈没有给出这一版。</div></div>'}
+    ${p.highScore?`<div class="layer"><h5>3 · 高分表达</h5><div class="rewrite">${esc(p.highScore)}</div>
+      <div class="btnrow" style="margin-top:8px">
+        ${isSpeak?'<button class="btn sm ghost" data-act="speak-text" data-fid="'+fb.id+'">朗读这一版</button>':''}
+      </div>
+      <div class="tiny muted" style="margin-top:6px">这一版刻意拔高了词汇与句式，照抄意义不大，看它「换了哪些词、怎么改的结构」，再自己重写一遍。</div>
+    </div>`:'<div class="layer"><h5>3 · 高分表达</h5><div class="tiny muted">这条反馈没有给出这一版。</div></div>'}
+    ${finishBlock}`;
+  const expandBody=`
+    ${issueBlock('1 · 语言问题：可升级的表达')}
+    ${(p.chunks||[]).length?`<div class="layer"><h5>2 · 可以迁移到别的题目</h5>
+      ${p.chunks.map(c=>`<div style="margin:6px 0"><span class="bold small">${esc(c.en)}</span> <span class="tiny muted">${esc(c.note)}</span>
+        <button class="btn sm ghost" data-act="fav-chunk" data-fid="${fb.id}" data-en="${esc(c.en)}" data-note="${esc(c.note)}">收藏</button></div>`).join('')}
+    </div>`:'<div class="layer"><h5>2 · 可以迁移到别的题目</h5><div class="tiny muted">这条反馈没有给出可迁移表达。</div></div>'}
+    ${p.followup?`<div class="layer"><h5>3 · 继续展开</h5><div class="small">${esc(p.followup)}</div>
+      <div class="btnrow" style="margin-top:6px"><button class="btn sm ghost" data-act="new-from-followup" data-id="${t.id}">用这个追问练一次</button></div></div>`:'<div class="layer"><h5>3 · 继续展开</h5><div class="tiny muted">这条反馈没有给出追问。</div></div>'}
+    ${finishBlock}`;
+  return `<div class="fb">
+    <div class="head"><span class="pill brand">AI 反馈</span><span class="tiny muted">${fmtTime(fb.at)} · ${fb.source==='api'?'接口':'手动'}</span>
+      <button class="btn sm ghost" style="margin-left:auto" data-act="flag-fb" data-id="${fb.id}">反馈不准确？</button></div>
+    <div class="seg" style="margin-bottom:10px">
+      ${[['basic','基础纠错'],['natural','自然表达'],['expand','拓展表达']].map(([k,l])=>`<button class="${mode===k?'on':''}" data-act="fb-mode" data-m="${k}">${l}</button>`).join('')}
+    </div>
+    ${fb.flagged?'<div class="banner warn">已标记「反馈可能不准确」，原文与旧反馈都保留，你可以继续用其它版本。</div>':''}
+    ${mode==='basic'?basicBody:mode==='natural'?naturalBody:expandBody}
+  </div>`;
+}
+
+/* ============ 13. 复习 ============ */
+function viewReview(){
+  const f=UI.recFilter||'all';
+  const list=S.favs.filter(x=>f==='all'?true:f==='weak'?x.status==='weak':f==='new'?x.status==='new':x.status==='known')
+    .sort((a,b)=>b.at-a.at);
+  const counts={all:S.favs.length,new:S.favs.filter(x=>x.status==='new').length,weak:S.favs.filter(x=>x.status==='weak').length,known:S.favs.filter(x=>x.status==='known').length};
+  return `
+  <div class="chips" style="margin-bottom:12px">
+    ${[['all','全部 '+counts.all],['weak','还不熟悉 '+counts.weak],['new','待复习 '+counts.new],['known','已掌握 '+counts.known]].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="rec-filter" data-f="${k}">${l}</button>`).join('')}
+  </div>
+  <div class="card tight" style="margin-bottom:12px">
+    <div class="tiny muted">复习方式：先只看原句自己改一遍，再展开建议对照。只收藏你真正想改的点，不要把所有修改都塞进来。</div>
+  </div>
+  ${list.length?list.map(x=>`<div class="card tight">
+    <div class="row between"><span class="pill ${x.status==='known'?'brand':x.status==='weak'?'warn':'acc'}">${x.status==='known'?'已掌握':x.status==='weak'?'还不熟悉':'待复习'}</span>
+    <span class="tiny muted">${esc(x.tag||'表达')} · ${fmtDate(String(new Date(x.at).toISOString().slice(0,10)))}</span></div>
+    <div style="margin-top:8px;font-size:14px"><span class="muted small">原句</span><br>${esc(x.original)}</div>
+    ${x.suggestion?`<div style="margin-top:6px;font-size:14px;color:#0b5f59"><span class="muted small">建议</span><br>${esc(x.suggestion)}</div>`:''}
+    ${x.reason?`<div class="tiny muted" style="margin-top:5px">${esc(x.reason)}</div>`:''}
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn sm soft" data-act="review-practice" data-id="${x.id}">重写一遍</button>
+      <button class="btn sm ghost" data-act="fav-status" data-id="${x.id}" data-s="weak">还不熟悉</button>
+      <button class="btn sm ghost" data-act="fav-status" data-id="${x.id}" data-s="known">已掌握</button>
+    </div>
+  </div>`).join(''):'<div class="empty">还没有内容。练习反馈里点「收藏」，这里就会生成复习卡。</div>'}`;
+}
+function openReviewPractice(id){
+  const x=S.favs.find(f=>f.id===id); if(!x) return;
+  $('#sheet').innerHTML=`
+    <div class="head"><div class="grow"><div class="bold">重写一遍</div><div class="tiny muted">${esc(x.tag||'表达')}</div></div><button class="btn sm ghost" data-act="close-modal">关闭</button></div>
+    <div class="card"><div class="tiny muted">原句</div><div class="small" style="margin-top:4px">${esc(x.original)}</div>
+      ${x.reason?`<div class="tiny muted" style="margin-top:8px">问题：${esc(x.reason)}</div>`:''}</div>
+    <div class="card"><div class="field" style="margin:0"><label>你的改写</label>
+      <textarea id="revText" style="min-height:110px" placeholder="不看建议，先自己写一遍…"></textarea></div>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn sm ghost" data-act="rev-show" data-id="${id}">看建议对照</button>
+        <button class="btn sm soft" data-act="rev-save" data-id="${id}">保存这次改写</button>
+      </div>
+      <div id="revSug" style="display:none;margin-top:10px" class="rewrite">${esc(x.suggestion||'（这条收藏没有建议，只有原句和问题）')}</div>
+    </div>
+    ${x.tag==='论证/逻辑'?`<div class="card">
+      <div class="field" style="margin:0"><label>补一个理由和一个例子</label>
+        <textarea id="revAdd" style="min-height:96px" placeholder="理由：因为…… 例子：比如……"></textarea></div>
+      <div class="btnrow" style="margin-top:8px"><button class="btn sm ghost" data-act="rev-add-save" data-id="${id}">保存这条补充</button></div>
+      <div class="tiny muted" style="margin-top:6px">逻辑类收藏用这种方式练：不只改句子，还要把「为什么」和「例子」补齐。</div>
+    </div>`:''}
+    <div class="btnrow">
+      <button class="btn ghost grow" data-act="fav-status" data-id="${id}" data-s="weak">还不熟悉</button>
+      <button class="btn grow" data-act="fav-status" data-id="${id}" data-s="known">已掌握</button>
+    </div>`;
+  $('#modal').classList.add('on');
+}
+
+/* ============ 14. 我的：记录 / 收藏 / 设置 / 数据 ============ */
+function viewMe(){
+  const tab=UI.meTab||'records';
+  const tabs=[['records','记录'],['favs','收藏'],['settings','设置'],['data','数据']];
+  const head=`<div class="seg" style="margin-bottom:12px">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="me-tab" data-t="${k}">${l}</button>`).join('')}</div>`;
+  if(tab==='records') return head+recordsTab();
+  if(tab==='favs') return head+favsTab();
+  if(tab==='settings') return head+settingsTab();
+  return head+dataTab();
+}
+function recordsTab(){
+  const groups=conflictGroups();
+  const week=recentDates(7).map(d=>({d, n:S.tasks.filter(t=>t.date===d&&t.status==='done').length}));
+  const max=Math.max(1,...week.map(w=>w.n));
+  const tagCount={};
+  S.favs.forEach(f=>{tagCount[f.tag||'表达']=(tagCount[f.tag||'表达']||0)+1});
+  const topTags=Object.keys(tagCount).sort((a,b)=>tagCount[b]-tagCount[a]).slice(0,5);
+  const byDate={};
+  // 历史练习只收「真的写过东西」的任务；只是点开看一眼的不算
+  const hasWork=t=>(t.stages||[]).some(s=>s.text&&s.text.trim());
+  S.tasks.slice().filter(t=>hasWork(t)||S.feeds.some(f=>f.taskId===t.id))
+    .sort((a,b)=>b.createdAt-a.createdAt).forEach(t=>{(byDate[t.date]=byDate[t.date]||[]).push(t)});
+  const dates=Object.keys(byDate).sort().reverse().slice(0,20);
+  return `
+  ${groups.length?`<div class="banner warn"><b>发现 ${groups.length} 组版本冲突</b>（两台设备改过同一份草稿）。系统没有覆盖任何一方，请选择保留哪一版。<button class="btn sm warnbtn" style="margin-top:8px" data-act="conflict-sheet">处理冲突</button></div>`:''}
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>最近一周</div>
+    <div class="chart">${week.map(w=>`<div class="b ${w.n?'on':''}" style="height:${Math.max(6,Math.round(w.n/max*56))}px"><span>${w.d.slice(5).replace('-','/')}</span></div>`).join('')}</div>
+    <div class="kv" style="margin-top:26px">
+      <div class="k">练习天数</div><div>${week.filter(w=>w.n>0).length} / 7 天</div>
+      <div class="k">完成任务</div><div>${S.tasks.filter(t=>t.status==='done').length} 个（累计）</div>
+      <div class="k">口语 / 写作</div><div>${S.tasks.filter(t=>SPEAK_MODS.includes(t.mod)&&t.status==='done').length} / ${S.tasks.filter(t=>WRITE_MODS.includes(t.mod)&&t.status==='done').length}</div>
+      <div class="k">反复出现</div><div>${topTags.length?topTags.map(t=>esc(t)+' ×'+tagCount[t]).join('、'):'暂无（收藏后统计）'}</div>
+    </div>
+  </div>
+  <div class="section-title"><span class="bar"></span>历史练习</div>
+  ${dates.length?dates.map(d=>`
+    <div class="card tight">
+      <div class="row between"><div class="small bold">${fmtDate(d)}</div><div class="tiny muted">${byDate[d].length} 项</div></div>
+      ${byDate[d].map(t=>{
+        const q=getQ(t.qid)||{};
+        return `<div class="list-item" data-act="record-open" data-id="${t.id}" style="cursor:pointer">
+          <div class="grow"><div class="small">${MOD_LABEL[t.mod]} · ${esc(q.t||'')}</div>
+            <div class="tiny muted" style="max-height:34px;overflow:hidden">${esc(q.en||q.zh||'')}</div></div>
+          <span class="pill ${t.status==='done'?'brand':''}">${taskStatusLabel(t)}</span>
+          <span class="chev">›</span>
+        </div>`}).join('')}
+    </div>`).join(''):'<div class="empty">还没有练习记录。</div>'}`;
+}
+function conflictGroups(){
+  const out=[];
+  S.tasks.forEach(t=>{
+    if(t.conflictOf){
+      const base=S.tasks.find(x=>x.id===t.conflictOf);
+      if(base) out.push({base,copy:t});
+    }
+  });
+  return out;
+}
+function favsTab(){
+  if(!S.favs.length) return '<div class="empty">收藏夹是空的。反馈里的每条建议旁边都有「收藏」。</div>';
+  const tagCount={};
+  S.favs.forEach(f=>{tagCount[f.tag||'表达']=(tagCount[f.tag||'表达']||0)+1});
+  return `<div class="card tight"><div class="tiny muted">共 ${S.favs.length} 条 · 标签分布</div>
+    <div class="tagcloud">${Object.keys(tagCount).map(t=>`<span class="pill">${esc(t)} ${tagCount[t]}</span>`).join('')}</div></div>
+    ${S.favs.slice().sort((a,b)=>b.at-a.at).map(f=>`<div class="card tight">
+      <div class="row between"><span class="pill ${f.status==='known'?'brand':f.status==='weak'?'warn':'acc'}">${f.status==='known'?'已掌握':f.status==='weak'?'还不熟悉':'待复习'}</span>
+        <span class="tiny muted">${esc(f.tag||'表达')}</span></div>
+      <div class="small" style="margin-top:6px">${esc(f.original)}</div>
+      ${f.suggestion?`<div class="small" style="color:#0b5f59;margin-top:3px">→ ${esc(f.suggestion)}</div>`:''}
+      <div class="btnrow" style="margin-top:8px"><button class="btn sm ghost" data-act="review-practice" data-id="${f.id}">重写</button>
+      <button class="btn sm ghost" data-act="fav-del" data-id="${f.id}">删除</button></div>
+    </div>`).join('')}`;
+}
+function settingsTab(){
+  const s=S.settings;
+  const topics=['日常','学习','工作','学术','科技','环境','社会','文化','人物','地点','经历','健康'];
+  return `
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>考试类型与水平</div>
+    <div class="field"><label>考试类型（影响 Task 1 类型）</label>
+      <div class="seg"><button class="${s.exam==='academic'?'on':''}" data-act="set" data-k="exam" data-v="academic">学术类（图表）</button>
+      <button class="${s.exam==='general'?'on':''}" data-act="set" data-k="exam" data-v="general">培训类（书信）</button></div></div>
+    <div class="field"><label>当前水平</label>
+      <div class="chips">${[['basic','基础'],['mid','中等'],['adv','进阶'],['uncertain','不确定']].map(([k,l])=>`<button class="chip ${s.level===k?'on':''}" data-act="set" data-k="level" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="tiny muted" style="margin-top:5px">不确定时默认从「中等偏基础」的题目开始，之后自己调。</div></div>
+    <div class="field"><label>学习侧重</label>
+      <div class="chips">${[['balanced','均衡'],['speak','口语'],['write','写作']].map(([k,l])=>`<button class="chip ${s.focus===k?'on':''}" data-act="set" data-k="focus" data-v="${k}">${l}</button>`).join('')}</div></div>
+  </div>
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>每日节奏</div>
+    <div class="field"><label>每天可用时间</label>
+      <div class="chips">${[15,30,45].map(m=>`<button class="chip ${s.minutes===m?'on':''}" data-act="set" data-k="minutes" data-v="${m}">${m} 分钟</button>`).join('')}
+      <button class="chip ${[15,30,45].indexOf(s.minutes)<0?'on':''}" data-act="set-min-custom">自定义 ${[15,30,45].indexOf(s.minutes)<0?s.minutes+' 分钟':''}</button></div></div>
+    <div class="field"><label>节奏</label>
+      <div class="chips">${[['light','轻量日 15—20'],['standard','标准日 30—45'],['custom','自定义']].map(([k,l])=>`<button class="chip ${s.pace===k?'on':''}" data-act="set" data-k="pace" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="tiny muted" style="margin-top:5px">标准日＝口语＋写作＋复习；写下长篇作文时系统会自动减少其它任务。</div></div>
+    <div class="field"><label>每日口语题数</label>
+      <div class="chips">${[1,2].map(n=>`<button class="chip ${s.dailySpeak===n?'on':''}" data-act="set" data-k="dailySpeak" data-v="${n}">${n} 道</button>`).join('')}</div></div>
+    <div class="field"><label>偏好主题（可多选，会略微加权）</label>
+      <div class="chips">${topics.map(t=>`<button class="chip ${s.topics.includes(t)?'on':''}" data-act="toggle-topic" data-t="${t}">${t}</button>`).join('')}</div></div>
+    <div class="field"><label>默认提示层级</label>
+      <div class="chips">${[0,1,2].map(l=>`<button class="chip ${s.hintDefault===l?'on':''}" data-act="set" data-k="hintDefault" data-v="${l}">${l===0?'不展开':l+' 层'}</button>`).join('')}</div></div>
+  </div>
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>云同步（第二期）</div>
+    ${SESS?`
+      <div class="kv">
+        <div class="k">账号</div><div>${esc(SESS.email||'（已登录）')}</div>
+        <div class="k">状态</div><div>${S.sync.state==='ok'?'已同步 '+fmtTime(S.sync.lastAt||0):S.sync.state==='err'?'同步失败：'+esc(S.sync.errMsg||''):S.sync.state==='offline'?'离线，待联网':'未同步（只在点「立即同步」时上传）'}</div>
+        <div class="k">合并规则</div><div>同一草稿不同版本 → 两份都留，由你选</div>
+      </div>
+      <div class="tiny muted" style="margin-top:10px">同步不会自动触发：写完保存只存在本机，想上传时点下面的按钮。这样不会打扰你。</div>
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn sm grow" data-act="sync-now">立即同步</button>
+        <button class="btn sm ghost" data-act="cloud-signout">退出</button>
+      </div>
+    `:`
+      <div class="tiny muted" style="line-height:1.7;margin-bottom:10px">用自己的 Supabase 免费项目做后端：邮箱注册登录，手机和电脑同步同一份草稿。不填就继续用纯本机模式。</div>
+      <div class="field"><label>项目地址（Project URL）</label><input type="text" id="cloudUrl" value="${esc(cloudCfg().url)}" placeholder="https://xxxx.supabase.co"></div>
+      <div class="field"><label>publishable key（sb_publishable_…）或旧版 anon key（eyJ…）</label><input type="password" id="cloudKey" value="${esc(cloudCfg().key)}" placeholder="sb_publishable_… 或 eyJhbGciOi…"></div>
+      <div class="tiny muted" style="margin-top:-4px;margin-bottom:8px">新版控制台的 publishable key 和旧版 anon key 都能填这里（等价权限）；不要填 secret key。粘贴时的空格换行会自动清掉。</div>
+      <div class="field"><label>邮箱</label><input type="text" id="cloudEmail" value="${esc(cloudCfg().email)}" placeholder="you@example.com"></div>
+      <div class="field"><label>密码（至少 6 位）</label><input type="password" id="cloudPass" placeholder="••••••"></div>
+      <div class="btnrow">
+        <button class="btn sm grow" data-act="cloud-signin">登录并同步</button>
+        <button class="btn sm ghost grow" data-act="cloud-signup">注册</button>
+      </div>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn sm soft" data-act="cloud-test">测试连接</button>
+        <button class="btn sm ghost" data-act="cloud-guide">建表步骤</button>
+        <button class="btn sm ghost" data-act="copy-sql">复制 SQL</button>
+      </div>
+    `}
+    <div class="tiny muted" style="margin-top:8px">匿名/未登录状态不会上传任何内容；key 与登录凭证只存在本机，导出 JSON 里不包含它们。</div>
+  </div>
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>AI 批改</div>
+    <div class="field"><label>模式</label>
+      <div class="seg"><button class="${s.aiMode==='manual'?'on':''}" data-act="set" data-k="aiMode" data-v="manual">手动复制提示词</button>
+      <button class="${s.aiMode==='api'?'on':''}" data-act="set" data-k="aiMode" data-v="api">接口直连</button></div>
+      <div class="tiny muted" style="margin-top:5px">手动模式不消耗额度，也不依赖任何服务商；接口直连需要你自己的 API Key，会保存在本机。</div></div>
+    <div class="field"><label>每日批改次数上限（防止意外消耗）</label>
+      <input type="number" min="0" max="50" value="${s.aiLimit}" id="setLimit"></div>
+    <div class="field"><label>接口地址（OpenAI 兼容，如 https://…/v1/chat/completions）</label>
+      <input type="text" id="setUrl" value="${esc(s.api.url)}" placeholder="https://api.openai.com/v1/chat/completions"></div>
+    <div class="field"><label>API Key（只存在本机 localStorage）</label>
+      <input type="password" id="setKey" value="${esc(s.api.key)}" placeholder="sk-…"></div>
+    <div class="field"><label>模型名</label><input type="text" id="setModel" value="${esc(s.api.model)}" placeholder="gpt-4o-mini（或 deepseek-chat、qwen 等）"></div>
+    <div class="field"><label>代理地址（可选，服务商不让网页直连时填）</label>
+      <input type="text" id="setProxy" value="${esc(s.api.proxy||'')}" placeholder="https://名字.账号.workers.dev">
+      <div class="tiny muted" style="margin-top:5px">留空＝直连。填了会以 <code>?url=完整接口地址</code> 的格式转发，用于绕过浏览器跨域限制；自建 Cloudflare Worker 几行代码即可。</div></div>
+    <div class="banner info">填好地址和 Key 后点保存，会自动切到「接口直连」；批改页就会出现「AI 批改」。地址留空则用手动模式。</div>
+    <div class="banner warn">浏览器直连第三方接口可能被 CORS 拦截（有些服务不允许网页直接调用）。Key 存在本机，共用电脑时请注意。</div>
+    <div class="btnrow"><button class="btn sm" data-act="set-save-api">保存 AI 设置</button>
+      <span class="tiny muted" style="align-self:center">今日已用 ${S.aiUsed.d===todayStr()?S.aiUsed.n:0} 次 / 上限 ${s.aiLimit}</span></div>
+  </div>
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>提醒</div>
+    <div class="row between"><div class="grow"><div class="small">每日提醒</div><div class="tiny muted">只在页面打开时生效；浏览器通知需授权。</div></div>
+      <div class="switch ${s.remindOn?'on':''}" data-act="toggle-remind"></div></div>
+    <div class="field" style="margin-top:10px"><label>提醒时间</label><input type="text" id="setRemind" value="${esc(s.remind)}" placeholder="20:00"></div>
+    <button class="btn sm ghost" data-act="set-save-remind">保存提醒设置</button>
+  </div>
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>关于本应用</div>
+    <div class="tiny muted" style="line-height:1.7">
+      第二期已加入云同步：填自己的 Supabase 免费项目，邮箱登录后手机与电脑自动同步；不填则仍为纯本机模式。<br>
+      同步不静默覆盖：同一草稿在两台设备改过，会保留两份并由你选择。<br>
+      AI 反馈默认走手动模式：应用生成提示词，你复制到任意 AI，再把结果粘回来。批改结果、稿子、反馈都会留档。<br>
+      题目标注为「雅思风格练习」，不是真实考题；分数与评估只作练习参考。
+    </div>
+  </div>`;
+}
+function dataTab(){
+  const size=Math.round((JSON.stringify(S).length/1024));
+  return `
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>同步状态</div>
+    <div class="kv">
+      <div class="k">存储方式</div><div>本机（localStorage）${SESS?' + Supabase 云':'，未配置云端'}</div>
+      <div class="k">最后保存</div><div>${S.sync.last?fmtTime(S.sync.last)+' · '+fmtDate(todayStr(new Date(S.sync.last))):'—'}</div>
+      <div class="k">云端状态</div><div>${SESS?(S.sync.state==='ok'?'已同步 '+fmtTime(S.sync.lastAt||0):S.sync.state==='err'?'失败：'+esc(S.sync.errMsg||''):'待同步'):'未登录（仅本机）'}</div>
+      <div class="k">数据体积</div><div>${size} KB</div>
+    </div>
+    <div class="btnrow" style="margin-top:10px">
+      ${SESS?'<button class="btn sm" data-act="sync-now">立即同步</button>':'<button class="btn sm ghost" data-act="me-tab" data-t="settings">去设置云同步</button>'}
+      ${S.sync.state==='err'?'<button class="btn sm ghost" data-act="sync-now">重试</button>':''}
+    </div>
+    <div class="banner info" style="margin-top:10px">离线时题与草稿都能看、能改；AI 批改与云同步需要联网。清理浏览器数据可能丢失未导出内容。</div>
+  </div>
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>导出</div>
+    <div class="btnrow">
+      <button class="btn sm grow" data-act="export-json">导出全部数据 JSON</button>
+      <button class="btn sm ghost grow" data-act="export-md">导出文章与反馈（Markdown）</button>
+    </div>
+    <div class="tiny muted" style="margin-top:8px">JSON 可在另一台设备「导入」，实现手动跨设备迁移；导入遇到同一草稿的不同版本时会保留两份，不会静默覆盖。</div>
+  </div>
+  <div class="card">
+    <div class="section-title"><span class="bar"></span>导入 / 删除</div>
+    <div class="btnrow">
+      <button class="btn sm ghost" data-act="import-json">导入 JSON 备份</button>
+      <button class="btn sm danger" data-act="del-all">删除全部学习数据</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+    <div class="tiny muted" style="margin-top:8px">删除不可恢复，建议先导出。</div>
+  </div>`;
+}
+
+/* ============ 15. 弹层：记录详情 / 冲突 / 确认 ============ */
+function openRecord(id){
+  const t=S.tasks.find(x=>x.id===id); if(!t) return;
+  const q=getQ(t.qid)||{};
+  const feeds=S.feeds.filter(f=>f.taskId===t.id).sort((a,b)=>b.at-a.at);
+  $('#sheet').innerHTML=`
+    <div class="head"><div class="grow"><div class="bold">${MOD_LABEL[t.mod]}</div><div class="tiny muted">${fmtDate(t.date)} · ${esc(q.t||'')}</div></div>
+      <button class="btn sm ghost" data-act="close-modal">关闭</button></div>
+    <div class="card tight"><div class="small">${esc(q.en||'')}</div>${q.zh?`<div class="tiny muted" style="margin-top:4px">${esc(q.zh)}</div>`:''}
+      ${q.table?`<table class="table">${q.table.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')}</table>`:''}
+      <div class="row" style="gap:6px;margin-top:8px"><span class="pill">${taskStatusLabel(t)}</span><span class="pill">提示 ${t.hintLevel||0} 层</span><span class="pill">${wordCount(t.stages.map(s=>s.text).join(' '))} 词</span></div>
+    </div>
+    ${t.stages.map((s,i)=>`
+      <div class="card tight">
+        <div class="row between"><div class="small bold">${esc(s.label)}</div>
+          <button class="btn sm ghost" data-act="open-task" data-id="${t.id}" data-i="${i}">继续写</button></div>
+        ${s.history&&s.history.length?`<div class="compare" style="margin-top:8px">
+            <div class="cmp"><h5>初稿</h5><div class="t">${esc(s.history[0].text)}</div></div>
+            <div class="cmp new"><h5>当前稿</h5><div class="t">${esc(s.text||'（空）')}</div></div>
+          </div>`:`<div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(s.text||'（还没有内容）')}</div>`}
+      </div>`).join('')}
+    ${feeds.length?feeds.map(f=>`<div class="card tight">
+      <div class="row between"><span class="pill acc">${fmtTime(f.at)} 反馈</span><span class="tiny muted">${f.source==='api'?'接口':'手动'}</span></div>
+      ${f.parsed&&f.parsed.issues&&f.parsed.issues.length?f.parsed.issues.map(x=>`<div class="issue ${x.type}"><div class="o">${esc(x.original)}</div><div class="s">${esc(x.suggestion)}</div><div class="r">${esc(x.reason)}</div></div>`).join(''):''}
+      ${f.parsed&&f.parsed.logic?`<div class="tiny muted" style="margin-top:6px">逻辑：${esc(f.parsed.logic)}</div>`:''}
+      ${f.parsed&&f.parsed.raw?`<div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(f.parsed.raw)}</div>`:''}
+    </div>`).join(''):'<div class="card tight"><div class="tiny muted">还没有反馈记录。</div></div>'}
+    <div class="btnrow" style="margin-bottom:10px">
+      <button class="btn sm ghost" data-act="change-q" data-id="${t.id}">换一道同类型题</button>
+      <button class="btn sm danger" data-act="del-record" data-id="${t.id}">删除这条记录</button>
+    </div>`;
+  $('#modal').classList.add('on');
+}
+function openConflictSheet(){
+  const groups=conflictGroups();
+  $('#sheet').innerHTML=`<div class="head"><div class="grow"><div class="bold">版本冲突</div><div class="tiny muted">两份都已保留，选择你要留下的一版</div></div>
+    <button class="btn sm ghost" data-act="close-modal">关闭</button></div>
+    ${groups.map((g,i)=>`<div class="card tight">
+      <div class="small bold">${MOD_LABEL[g.base.mod]} · ${esc((getQ(g.base.qid)||{}).zh||'')}</div>
+      <div class="compare" style="margin-top:8px">
+        <div class="cmp"><h5>本机版本 · ${fmtTime(g.base.createdAt)}</h5><div class="t">${esc((g.base.stages.find(s=>s.text)||{}).text||'（空）').slice(0,260)}</div></div>
+        <div class="cmp new"><h5>导入版本 · 另一台设备</h5><div class="t">${esc((g.copy.stages.find(s=>s.text)||{}).text||'（空）').slice(0,260)}</div></div>
+      </div>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn sm ghost" data-act="conf-a" data-id="${g.copy.id}">保留本机版</button>
+        <button class="btn sm ghost" data-act="conf-b" data-id="${g.copy.id}">保留导入版</button>
+        <button class="btn sm soft" data-act="conf-both" data-id="${g.copy.id}">两份都留</button>
+      </div>
+    </div>`).join('')}`;
+  $('#modal').classList.add('on');
+}
+
+/* ============ 16. 导出 / 导入 ============ */
+function download(name,content,type){
+  const blob=new Blob([content],{type:type||'application/json;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},900);
+}
+function exportJSON(){
+  const data=payloadForCloud();
+  data.exportedAt=new Date().toISOString();
+  data.app='eng-trainer';
+  download('eng-trainer-backup-'+todayStr()+'.json',JSON.stringify(data,null,2));
+  toast('已导出 JSON 备份（不含接口与云同步凭证）');
+}
+function exportMD(){
+  const lines=['# 每日英语练习记录','','导出时间：'+new Date().toLocaleString(),''];
+  S.tasks.slice().sort((a,b)=>a.createdAt-b.createdAt).forEach(t=>{
+    const q=getQ(t.qid)||{};
+    lines.push('## '+fmtDate(t.date)+' · '+MOD_LABEL[t.mod]+' · '+(t.status==='done'?'已完成':taskStatusLabel(t)));
+    lines.push('');lines.push('**题目**：'+(q.en||q.zh||''));lines.push('');
+    t.stages.forEach(s=>{
+      lines.push('### '+s.label);lines.push('');
+      if(s.history&&s.history.length){lines.push('**初稿**');lines.push('');lines.push(s.history[0].text);lines.push('');}
+      lines.push('**当前稿**');lines.push('');lines.push(s.text||'（空）');lines.push('');
+    });
+    S.feeds.filter(f=>f.taskId===t.id).forEach(f=>{
+      const p=f.parsed||{};
+      lines.push('### AI 反馈（'+fmtTime(f.at)+'）');lines.push('');
+      if(p.complete) lines.push('- 完成情况：'+p.complete);
+      (p.issues||[]).forEach(x=>lines.push('- ['+TYPE_LABEL[x.type]+'] '+x.original+' → '+x.suggestion+'（'+x.reason+'）'));
+      if(p.logic) lines.push('- 逻辑：'+p.logic);
+      if(p.rewrite) lines.push('- 参考版本：'+p.rewrite);
+      if(p.raw) lines.push('- 原始反馈：'+p.raw);
+      lines.push('');
+    });
+    lines.push('---');lines.push('');
+  });
+  download('eng-trainer-notes-'+todayStr()+'.md',lines.join('\n'),'text/markdown;charset=utf-8');
+  toast('已导出 Markdown');
+}
+function mergeRemote(data){
+  const res={added:0,conflicts:0,skipped:0};
+  if(!data) return res;
+  const idMap={};
+  // 题库：补齐缺失（同一 id 以本机为准，避免题目被远程改写）
+  (data.bank||[]).forEach(q=>{if(!S.bank.find(b=>b.id===q.id)){S.bank.push(Object.assign({},q,{source:q.source||'imported'}))}});
+  // 任务：同一 id 文本不同 → 另存一份，绝不静默覆盖
+  (data.tasks||[]).forEach(it=>{
+    const local=S.tasks.find(x=>x.id===it.id);
+    const textOf=t=>(t.stages||[]).map(s=>s.text||'').join('\u0001');
+    if(!local){ S.tasks.push(it); idMap[it.id]=it.id; res.added++; }
+    else if(textOf(local)!==textOf(it)){
+      const dup=S.tasks.find(x=>x.conflictOf===local.id&&textOf(x)===textOf(it));
+      if(dup){ res.skipped++; return; }
+      const copy=Object.assign({},it,{id:uid('t_'),conflictOf:local.id,importedAt:Date.now()});
+      S.tasks.push(copy); idMap[it.id]=copy.id; res.conflicts++;
+    }else res.skipped++;
+  });
+  (data.feeds||[]).forEach(f=>{
+    if(!S.feeds.find(x=>x.id===f.id)){S.feeds.push(Object.assign({},f,{taskId:idMap[f.taskId]||f.taskId}))}
+  });
+  (data.favs||[]).forEach(f=>{
+    if(!S.favs.find(x=>x.original===f.original&&x.suggestion===f.suggestion)) S.favs.push(Object.assign({},f,{id:uid('f_')}));
+  });
+  // 设置：本机没配置过的项才接受远程值
+  if(data.settings&&typeof data.settings==='object'){
+    Object.keys(data.settings).forEach(k=>{
+      if(k==='api'||k==='cloud') return;
+      if(S.settings[k]===undefined||S.settings[k]===''||S.settings[k]===null) S.settings[k]=data.settings[k];
+    });
+  }
+  return res;
+}
+function importJSON(text){
+  let data=null;
+  try{data=JSON.parse(text)}catch(e){toast('不是合法的 JSON');return}
+  if(!data||!Array.isArray(data.tasks)){toast('这个文件不像是本应用的备份');return}
+  const r=mergeRemote(data);
+  save(true);
+  toast('导入完成：新增 '+r.added+' 条'+(r.conflicts?'，'+r.conflicts+' 组冲突待处理':''));
+  render();
+}
+
+/* ============ 16b. 云同步（Supabase 免费方案 / 自己的项目） ============ */
+const SESS_KEY='engTrainer.session';
+let SESS=null;
+function loadSess(){try{SESS=JSON.parse(localStorage.getItem(SESS_KEY))||null}catch(e){SESS=null}}
+function persistSess(){try{ if(SESS) localStorage.setItem(SESS_KEY,JSON.stringify(SESS)); else localStorage.removeItem(SESS_KEY); }catch(e){}}
+function cloudCfg(){S.settings.cloud=S.settings.cloud||{url:'',key:'',email:'',auto:false};return S.settings.cloud}
+function cloudReady(){const c=cloudCfg();return !!(c.url&&c.key)}
+// key 清洗：去掉粘贴带进来的空白/换行/引号与 "apikey=" 之类前缀
+function normKey(v){
+  return String(v==null?'':v).replace(/\s+/g,'').replace(/^["'`]+|["'`]+$/g,'').replace(/^(apikey|key)[:=]/i,'');
+}
+function keyIsSecret(k){return /^sb_secret_/i.test(normKey(k))}
+function baseUrl(){return (cloudCfg().url||'').trim().replace(/\.$/,'').replace(/\/$/,'')}
+
+function setSyncBadge(kind,text){
+  const st=$('#saveState'); if(!st) return;
+  const dot=kind==='ok'?'saved':kind==='err'?'err':'syncing';
+  st.innerHTML='<span class="dot '+dot+'"></span> '+text;
+}
+async function sbFetch(path,opt){
+  const c=cloudCfg();
+  if(!cloudReady()) throw new Error('还没填项目地址和 key（publishable 或 anon）');
+  const o=opt||{};
+  const headers=Object.assign({apikey:normKey(c.key),'Content-Type':'application/json'},o.headers||{});
+  if(o.auth!==false&&SESS&&SESS.access) headers.Authorization='Bearer '+SESS.access;
+  const r=await fetch(baseUrl()+path,{method:o.method||'GET',headers:headers,body:o.body?JSON.stringify(o.body):undefined});
+  let j=null; const txt=await r.text();
+  try{j=txt?JSON.parse(txt):null}catch(e){j={raw:txt}}
+  if(!r.ok){
+    const msg=(j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status);
+    const err=new Error(typeof msg==='string'?msg:JSON.stringify(msg));
+    err.status=r.status; throw err;
+  }
+  return j;
+}
+async function sbAuth(path,body,useToken){
+  const c=cloudCfg();
+  if(!cloudReady()) throw new Error('先填写项目地址和 key（publishable 或 anon）');
+  const r=await fetch(baseUrl()+'/auth/v1/'+path,{method:'POST',
+    headers:{apikey:normKey(c.key),'Content-Type':'application/json'},
+    body:JSON.stringify(body)});
+  const txt=await r.text(); let j=null;
+  try{j=txt?JSON.parse(txt):null}catch(e){j={raw:txt}}
+  if(!r.ok){
+    const msg=(j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status);
+    throw new Error(typeof msg==='string'?msg:JSON.stringify(msg));
+  }
+  return j;
+}
+function adoptSession(j){
+  if(!j||!j.access_token) return false;
+  SESS={access:j.access_token,refresh:j.refresh_token||'',uid:(j.user&&j.user.id)||'',email:(j.user&&j.user.email)||cloudCfg().email||'',at:Date.now()};
+  persistSess(); return true;
+}
+async function cloudSignUp(pass){
+  const c=cloudCfg();
+  if(!c.url||!c.key){toast('先填写项目地址和 key（publishable 或 anon）');return}
+  if(!c.email||!pass){toast('先填写邮箱和密码（密码至少 6 位）');return}
+  try{
+    const j=await sbAuth('signup',{email:c.email,password:pass});
+    if(j&&j.access_token){adoptSession(j);toast('注册并登录成功');save(true);render();}
+    else {toast('注册成功，请到邮箱点确认链接后再登录');}
+  }catch(e){
+    const msg=/already registered|already been registered/i.test(e.message)
+      ? '注册失败：这个邮箱已经注册过了，直接点左边「登录」；若登录还报密码错，去 Supabase 控制台 Authentication → Users 重设密码'
+      : '注册失败：'+e.message;
+    toast(msg,4600);
+  }
+}
+async function cloudSignIn(pass){
+  const c=cloudCfg();
+  if(!c.url||!c.key){toast('先填写项目地址和 key（publishable 或 anon）');return}
+  if(!c.email||!pass){toast('先填写邮箱和密码');return}
+  try{
+    const j=await sbAuth('token?grant_type=password',{email:c.email,password:pass});
+    if(adoptSession(j)){toast('登录成功，开始同步');save(true);render();syncNow();}
+  }catch(e){
+    const msg=/invalid login credentials/i.test(e.message)
+      ? '登录失败：邮箱或密码不对。这个项目里还没这个账号的话，先点右侧「注册」，别直接登录'
+      : '登录失败：'+e.message;
+    toast(msg,4200);
+  }
+}
+async function cloudRefresh(){
+  if(!SESS||!SESS.refresh) return false;
+  try{
+    const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:SESS.refresh});
+    return adoptSession(j);
+  }catch(e){return false}
+}
+function cloudSignOut(){
+  SESS=null; persistSess(); S.sync.state='local'; save(true); render(); toast('已退出同步账号，本机数据保留');
+}
+let syncing=false, lastAuto=0;
+async function syncNow(manual){
+  if(syncing) return;
+  if(!SESS){ if(manual) toast('先登录云同步账号'); return; }
+  if(!navigator.onLine){ S.sync.state='offline'; setSyncBadge('err','离线，稍后同步'); if(manual) toast('当前离线，改动已存在本机'); return; }
+  syncing=true; S.sync.state='syncing';
+  setSyncBadge('busy','正在同步…');
+  try{
+    let rows=await sbFetch('/rest/v1/progress?select=*',{});
+    if(!Array.isArray(rows)) rows=[];
+    let row=rows[0]||null;
+    if(row&&row.data){ const r=mergeRemote(row.data); if(manual&&r.conflicts) toast('合并完成，有 '+r.conflicts+' 组冲突待处理'); }
+    await sbFetch('/rest/v1/progress?on_conflict=user_id',{
+      method:'POST',
+      headers:{'Prefer':'resolution=merge-duplicates'},
+      body:[{user_id:SESS.uid,data:payloadForCloud(),updated_at:new Date().toISOString()}]
+    });
+    S.sync.state='ok'; S.sync.lastAt=Date.now();
+    save(true);
+    setSyncBadge('ok','已同步 '+fmtTime(Date.now()));
+    if(manual){toast('同步完成');render()}
+  }catch(e){
+    if(e.status===401&&await cloudRefresh()){
+      syncing=false; return syncNow(manual);
+    }
+    S.sync.state='err'; S.sync.errAt=Date.now(); S.sync.errMsg=e.message;
+    setSyncBadge('err','同步失败，未丢失数据');
+    if(manual) toast('同步失败：'+e.message);
+  }finally{
+    syncing=false;
+    if(S.sync.state==='ok'&&$('#saveState')) setSyncBadge('ok','已同步 '+fmtTime(S.sync.lastAt||Date.now()));
+    if(S.sync.state==='err'&&$('#saveState')) setSyncBadge('err','同步失败，已存本机');
+  }
+}
+function payloadForCloud(){
+  const o=Object.assign({},S);
+  delete o.sync; delete o.aiUsed;
+  if(o.settings){o.settings=Object.assign({},o.settings); delete o.settings.api; delete o.settings.cloud;}
+  return o;
+}
+function scheduleAutoSync(){
+  if(!SESS||!cloudCfg().auto) return;
+  const now=Date.now();
+  if(now-lastAuto<10000) return;
+  lastAuto=now;
+  setTimeout(()=>{ if(SESS) syncNow(false) },1400);
+}
+const CLOUD_SQL=[
+'create table if not exists progress (',
+'  user_id uuid primary key references auth.users(id) on delete cascade,',
+'  data jsonb not null,',
+'  updated_at timestamptz not null default now()',
+');',
+'alter table progress enable row level security;',
+'drop policy if exists "own row only" on progress;',
+'create policy "own row only" on progress',
+'  on progress for all',
+'  to authenticated',
+'  using (auth.uid() = user_id)',
+'  with check (auth.uid() = user_id);',
+'grant usage on schema public to anon, authenticated;',
+'grant select, insert, update on progress to authenticated;'
+].join('\n');
+
+function readCloudInputs(){
+  const c=cloudCfg();
+  const g=id=>{const e=$('#'+id);return e?e.value.trim():null};
+  const url=g('cloudUrl'), key=g('cloudKey'), email=g('cloudEmail'), pass=$('#cloudPass')?$('#cloudPass').value.trim():'';
+  if(url!=null) c.url=url;
+  if(key!=null) c.key=normKey(key);
+  if(email!=null) c.email=email;
+  save(true);
+  if(!c.url||!c.key){toast('项目地址和 key 都要填');return null}
+  if(keyIsSecret(c.key)){toast('这是 secret key（sb_secret_…），会把整个数据库权限暴露在前端，请改用 publishable key 或 anon key',4200);return null}
+  return {url:c.url,key:c.key,email:c.email,pass};
+}
+// 连接自检：分别打认证服务与数据库接口，如实显示 HTTP 码和服务端原话
+async function cloudTest(){
+  const c=cloudCfg();
+  if(!c.url){toast('先填项目地址（https://xxxx.supabase.co）');return}
+  if(!c.key){toast('先填 publishable key 或 anon key');return}
+  if(keyIsSecret(c.key)){toast('secret key 不能填在这里，请用 publishable / anon key',4200);return}
+  const key=normKey(c.key);
+  const lines=[];
+  const checks=[['认证服务','/auth/v1/settings'],['数据库接口','/rest/v1/progress?select=user_id&limit=1']];
+  for(const [name,p] of checks){
+    try{
+      const r=await fetch(baseUrl()+p,{headers:{apikey:key}});
+      const t=(await r.text()||'').slice(0,140);
+      let tag='';
+      if(/PGRST205|Could not find the table/i.test(t)) tag='（表还没建，去跑建表 SQL）';
+      else if(/permission denied|42501/i.test(t)) tag='（表已存在，这次是匿名访问被拒，属正常，登录后同步才用真身份）';
+      const detail=r.ok?' 通':(tag||' × '+(t||'无返回内容'));
+      lines.push(name+': HTTP '+r.status+detail);
+    }catch(e){lines.push(name+': 网络/跨域错误（'+e.message+'）')}
+  }
+  const okAll=lines.every(x=>x.indexOf(' HTTP 2')>=0);
+  const tableOk=/permission denied|42501/i.test(lines.join(' '));
+  const needTable=/PGRST205|Could not find the table/i.test(lines.join(' '));
+  const verdict=okAll?'连接正常，可以注册/登录了'
+    :tableOk?'表已就绪：匿名测试被拒是正常的，登录后点「立即同步」即可'
+    :needTable?'还差一张表：把建表 SQL 到 SQL Editor 跑一次'
+    :(/HTTP 401|Invalid API key|JWT/i.test(lines.join(' '))?'key 被拒：确认 key 与项目地址来自同一个项目，且是 publishable 或 anon（不是 secret）':'');
+  const txt=(verdict?verdict+' — ':'')+lines.join('；');
+  toast(txt,6000);
+}
+function openCloudGuide(){
+  $('#sheet').innerHTML=`
+    <div class="head"><div class="grow"><div class="bold">云同步：3 步接上自己的免费后端</div><div class="tiny muted">Supabase 免费方案</div></div>
+      <button class="btn sm ghost" data-act="close-modal">关闭</button></div>
+    <div class="card">
+      <div class="small"><b>1. 建项目</b><br>打开 supabase.com 注册（免费额度，具体限制以注册时页面为准），新建一个项目，等数据库就绪。</div>
+    </div>
+    <div class="card">
+      <div class="small"><b>2. 建表</b><br>进 SQL Editor，把下面这段整段粘贴执行。它建一张 <code>progress</code> 表，并只允许本人读写自己的行。</div>
+      <div class="promptbox" style="margin-top:8px">${esc(CLOUD_SQL)}</div>
+      <button class="btn sm soft" style="margin-top:8px" data-act="copy-sql">复制 SQL</button>
+    </div>
+    <div class="card">
+      <div class="small"><b>3. 填地址与 key</b><br>Project URL 在 Project Settings → API（或右上角 Connect 弹窗）里。key 两种都行：新版控制台用 <b>publishable key</b>（<code>sb_publishable_…</code>，在 API Keys 页的 Publishable and secret API keys），旧版用 <b>anon public key</b>（<code>eyJ…</code>，在 Legacy API keys）。填完先点「测试连接」，两个服务都返回 HTTP 200 再注册账号（若项目开了邮箱确认，先去邮箱点链接）。</div>
+    </div>
+    <div class="banner warn">这是你自己的项目，数据存放在你的账号下；免费项目长期不活动可能被暂停，恢复后重新登录即可。凭证只存在本机，不会写进导出的 JSON。</div>`;
+  $('#modal').classList.add('on');
+}
+
+/* ============ 17. AI 接口直连（可选） ============ */
+// 只填了 base（如 https://api.deepseek.com）也能用：补成 chat/completions 完整地址
+function apiEndpoint(u){
+  let s=String(u||'').trim().replace(/^[<"'`]+|[>"'`]+$/g,'').replace(/\s+/g,'');
+  if(!s) return '';
+  if(!/^https?:\/\//i.test(s)) s='https://'+s;
+  s=s.replace(/\/+$/,'');
+  if(/\/chat\/completions$/i.test(s)) return s;
+  if(/\/v1$/i.test(s)) return s+'/chat/completions';
+  if(/\/(v\d+|v\d+\w*)\/[^/]+$/.test(s)&&!/chat\/completions/.test(s)){
+    return s.replace(/\/[^/]+$/,'/chat/completions');
+  }
+  return s+'/v1/chat/completions';
+}
+async function callAI(prompt){
+  const api=S.settings.api||{};
+  if(!api.url){toast('还没填接口地址');return null}
+  if(aiLeft()<=0){toast('今日批改次数已用完，改用手动模式或明天再试');return null}
+  const endpoint=apiEndpoint(api.url);
+  // 可选：代理地址（服务商不允许浏览器直连时用，把请求转一手）
+  const proxy=String(api.proxy||'').trim();
+  const target=proxy?(proxy+(proxy.indexOf('?')>=0?'&':'?')+'url='+encodeURIComponent(endpoint)):endpoint;
+  const ctl=new AbortController();
+  const timer=setTimeout(()=>ctl.abort(),60000);
+  try{
+    const r=await fetch(target,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+(api.key||'')},
+      body:JSON.stringify({model:api.model||'gpt-4o-mini',temperature:0.3,
+        messages:[{role:'system',content:'你是一位严谨的英语写作教练，只按用户要求输出 JSON。'},{role:'user',content:prompt}]}),
+      signal:ctl.signal
+    });
+    clearTimeout(timer);
+    if(!r.ok){
+      let body='';
+      try{ body=(await r.text()||'').slice(0,180) }catch(e){}
+      const hint=r.status===404?'（404：地址不对。多半只填了域名或少了 /v1/chat/completions，实际请求的是 '+endpoint+'）'
+        :r.status===401||r.status===403?'（Key 不对或没有权限）'
+        :r.status===429?'（额度/频率超限）':'';
+      toast('接口返回 '+r.status+hint+(body?'：'+body:''),6000);
+      return null;
+    }
+    const j=await r.json();
+    const txt=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
+    if(!txt){toast('接口没有返回内容');return null}
+    S.aiUsed={d:todayStr(),n:(S.aiUsed.d===todayStr()?S.aiUsed.n:0)+1};
+    save(true);
+    return txt;
+  }catch(e){
+    clearTimeout(timer);
+    const cors=e&&e.name!=='AbortError';
+    toast(cors?'批改失败：浏览器被拦（CORS）。服务商不允许网页直接调用，去设置页填「代理地址」或在浏览器里换手动模式，原文已保留'
+      :'批改失败：请求超时，原文已保留',6000);
+    return null;
+  }
+}
+
+/* ============ 18. 语音输入 / 朗读 / 隐藏文字 ============ */
+let recog=null,recording=false;
+function toggleDictate(){
+  const ed=$('#editor'); if(!ed){toast('先进入练习');return}
+  const w=window;
+  const SR=w.SpeechRecognition||w.webkitSpeechRecognition;
+  if(!SR){toast('这个浏览器不支持语音输入，先用键盘输入，识别结果也可以手动改');return}
+  if(recording){try{recog.stop()}catch(e){};recording=false;toast('已停止');return}
+  try{
+    recog=new SR();recog.lang='en-US';recog.interimResults=true;recog.continuous=true;
+    recog.onresult=ev=>{
+      let txt='';
+      for(let i=ev.resultIndex;i<ev.results.length;i++) txt+=ev.results[i][0].transcript;
+      if(txt){ed.value=(ed.value?ed.value+' ':'')+txt.trim();ed.dispatchEvent(new Event('input'))}
+    };
+    recog.onerror=()=>{toast('语音识别出错，可以继续手动输入');recording=false};
+    recog.onend=()=>{recording=false};
+    recog.start();recording=true;toast('开始听写，说英文；识别错的地方手动改');
+  }catch(e){toast('无法启动语音识别')}
+}
+function speakText(text){
+  if(!window.speechSynthesis){toast('这个浏览器不支持朗读');return}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=.95;
+    speechSynthesis.speak(u);
+  }catch(e){toast('朗读失败')}
+}
+
+/* ============ 19. 交互事件 ============ */
+function collectSheetInputs(){
+  const g=id=>{const e=$('#'+id);return e?e.value:null};
+  return {limit:g('setLimit'),url:g('setUrl'),model:g('setModel'),key:g('setKey'),proxy:g('setProxy'),remind:g('setRemind')};
+}
+document.addEventListener('click',function(ev){
+  const nav=ev.target.closest('[data-nav]');
+  if(nav){UI.taskId=null;setView(nav.dataset.nav);return}
+  const el=ev.target.closest('[data-act]');
+  if(!el) return;
+  const act=el.dataset.act;
+  const t=currentTask();
+  switch(act){
+  case 'go': setView(el.dataset.view); break;
+  case 'close-modal': $('#modal').classList.remove('on'); break;
+  case 'replan': {
+    const done=todayTasks().filter(x=>x.status==='done').length;
+    if(done||todayTasks().some(x=>x.stages.some(s=>s.text&&s.text.trim()))){
+      if(!confirm('重新安排会清掉今天未完成的草稿（已完成的不受影响），继续吗？')) return;
+    }
+    buildTodayPlan(true); save(true); render(); toast('已重新安排今日任务'); break;
+  }
+  case 'open-task': {
+    const id=el.dataset.id; const task=S.tasks.find(x=>x.id===id);
+    if(!task) break;
+    UI.taskId=id; UI.stage=el.dataset.i!=null?+el.dataset.i:currentStage(task);
+    UI.hintLevel=task.hintLevel||0;
+    $('#modal').classList.remove('on');
+    setView('practice'); break;
+  }
+  case 'addq-open': UI.addQ={mode:'speak',sub:'p1',topic:'我的题目',en:'',zh:''}; openAddQ(); break;
+  case 'addq-mod': {
+    const a=readAddQ(); a.mode=el.dataset.m; a.sub=addQSubs(a.mode)[0][0]; openAddQ(); break;
+  }
+  case 'addq-save': {
+    const a=readAddQ();
+    if(!(a.en||'').trim()&&!(a.zh||'').trim()){toast('至少写题干或中文原文');break}
+    const sub=a.sub;
+    const q={id:uid('u_'),m:sub,t:a.topic||'我的题目',lv:'mid',min:estimateMinutes(sub),
+      en:(a.en||'').trim(),zh:(a.zh||'').trim(),
+      h:{d:'先判断题目在问什么（观点/原因/比较/描述），再决定回答结构。',o:[],k:[]},source:'user',used:0,lastUsed:null};
+    if(!q.en&&q.zh) q.en='';
+    S.bank.push(q);
+    const task=adhocTask(sub,q.id);
+    UI.taskId=task.id; UI.stage=0; UI.hintLevel=0;
+    UI.addQ={mode:a.mode,sub:sub,topic:'我的题目',en:'',zh:''};
+    $('#modal').classList.remove('on'); save(true); setView('practice');
+    toast('已加入题库并开始「'+MOD_LABEL[sub]+'」'); break;
+  }
+  case 'start-mod': {
+    const mod=el.dataset.mod;
+    const open=T=>T.filter(x=>x.mod===mod&&x.status!=='done'&&x.status!=='skipped');
+    const date=todayStr();
+    // 优先接着自己练到一半的同题型；没有就从今日计划里找；都没有就新开一道自主练习
+    let task=open(S.tasks.filter(x=>x.adhoc))[0]||open(todayTasks())[0]||open(S.tasks)[0];
+    if(task&&task.date!==date){task.date=date}
+    if(!task){
+      const q=pickQuestion(mod,null);
+      if(!q){toast('这个题型暂时没有题目');break}
+      task=adhocTask(mod,q.id);
+    }
+    UI.taskId=task.id; UI.stage=currentStage(task); UI.hintLevel=task.hintLevel||0;
+    save(true); setView('practice'); break;
+  }
+  case 'close-task': UI.taskId=null; save(); setView('practice'); break;
+  case 'switch-stage': if(t){UI.stage=+el.dataset.i; render()} break;
+  case 'hint': {
+    if(!t) break;
+    const k=el.dataset.k;
+    if(!t.hintOpen||typeof t.hintOpen!=='object'){
+      const d=typeof t.hintLevel==='number'?t.hintLevel:(S.settings.hintDefault||0);
+      t.hintOpen={d:d>=1,o:d>=2,k:d>=3};
+    }
+    if(!k) break;
+    t.hintOpen[k]=!t.hintOpen[k];
+    t.hintLevel=(t.hintOpen.d?1:0)+(t.hintOpen.o?1:0)+(t.hintOpen.k?1:0);
+    t.hintUsed=Math.max(t.hintUsed||0,t.hintLevel);
+    save(); render(); break;
+  }
+  case 'toggle-zh': { const z=$('.qbox .zh'); if(z) z.style.display=z.style.display==='none'?'block':'none'; break; }
+  case 'speak-out': { const q=getQ(t&&t.qid); speakText((q&&q.en)||''); break; }
+  case 'dictate': toggleDictate(); break;
+  case 'save-now': save(true); toast('已保存到本机'); break;
+  case 'hide-text': {
+    const ed=$('#editor'); if(!ed) break;
+    ed.style.color=ed.style.color==='transparent'?'':'transparent';
+    ed.style.background=ed.style.color==='transparent'?'#f7fbfa':'';
+    el.textContent=ed.style.color==='transparent'?'显示文字':'隐藏文字';
+    if(ed.style.color==='transparent') toast('先看提纲，脱稿说一遍，再点一次显示文字核对');
+    break;
+  }
+  case 'change-q': {
+    const taskId=el.dataset.id;
+    if(taskId){ // 从记录里换题：新建同类型任务
+      const task=S.tasks.find(x=>x.id===taskId); if(!task) break;
+      const q=pickQuestion(task.mod,task.qid);
+      if(!q){toast('没有更多题目');break}
+      const nt=adhocTask(task.mod,q.id);
+      UI.taskId=nt.id; UI.stage=0; UI.hintLevel=0;
+      $('#modal').classList.remove('on');
+      save(true); setView('practice'); toast('已换成新题，旧稿保留在记录里'); break;
+    }
+    if(!t) break;
+    const q=pickQuestion(t.mod,t.qid);
+    if(!q){toast('题库里没有更多同类型题目');break}
+    const filled=t.stages.some(s=>s.text&&s.text.trim());
+    if(!filled){
+      t.qid=q.id; touchQ(q.id); UI.hintLevel=0; t.hintLevel=0; t.hintUsed=0;
+      save(true); render(); toast('已换题');
+    }else{
+      t.status='active';
+      const nt=adhocTask(t.mod,q.id);
+      UI.taskId=nt.id; UI.stage=0; UI.hintLevel=0;
+      save(true); render(); toast('新题已开始，原草稿保留在记录里');
+    }
+    break;
+  }
+  case 'get-feedback': if(t){UI.showPrompt=false; openFeedbackSheet(t,Math.min(UI.stage||0,t.stages.length-1))} break;
+  case 'toggle-prompt': UI.showPrompt=!UI.showPrompt; if(t) openFeedbackSheet(t,Math.min(UI.stage, t.stages.length-1)); break;
+  case 'copy-prompt': {
+    const i=+el.dataset.i, stage=t.stages[i];
+    const box=$('#promptBox');
+    const txt=(box&&box.value.trim())||promptFor(t,i);
+    copyText(txt,stage);
+    break;
+  }
+  case 'prompt-save': {
+    const i=+el.dataset.i, box=$('#promptBox');
+    if(!box){break}
+    const v=box.value.trim();
+    if(!v){toast('提示词不能为空');break}
+    promptTpl()[promptKey(t,i)]=v; save(true);
+    toast('已保存你的改法，下次打开「查看/改提示词」就是这份'); break;
+  }
+  case 'prompt-reset': {
+    const i=+el.dataset.i;
+    delete promptTpl()[promptKey(t,i)]; save(true);
+    openFeedbackSheet(t,i); toast('已恢复默认提示词'); break;
+  }
+  case 'save-paste': {
+    const ta=$('#pasteFB'); if(!ta){break}
+    const raw=ta.value.trim(); if(!raw){toast('先把 AI 的反馈粘进来');break}
+    const stageIdx=+el.dataset.i;
+    const parsed=parseFeedback(raw);
+    const fb={id:uid('f_'),taskId:t.id,stageKey:t.stages[stageIdx].key,at:Date.now(),parsed,source:'manual',rawMode:!!parsed.raw};
+    S.feeds.push(fb); t.feedbackId=fb.id; save(true);
+    $('#modal').classList.remove('on'); toast(parsed.raw?'已原样保存（未识别出结构化字段）':'反馈已保存'); render(); break;
+  }
+  case 'ai-need-key': {
+    toast('还没填接口地址和 Key，先到「我的 → AI 批改」里填一次');
+    UI.taskId=t.id; UI.stage=UI.stage||0;
+    $('#modal').classList.remove('on');
+    setView('me');
+    setTimeout(()=>{ const i=$('#setUrl'); if(i){ i.scrollIntoView({block:'center'}); i.focus(); } },60);
+    break;
+  }
+  case 'ai-run': {
+    const stageIdx=+el.dataset.i;
+    const box=$('#promptBox');
+    const p=(box&&box.value.trim())||promptFor(t,stageIdx);
+    el.disabled=true; el.textContent='批改中…';
+    callAI(p).then(txt=>{
+      if(!txt){ if(el){el.disabled=false;el.textContent='直接批改（1 次）'} return; }
+      const parsed=parseFeedback(txt);
+      const fb={id:uid('f_'),taskId:t.id,stageKey:t.stages[stageIdx].key,at:Date.now(),parsed,source:'api',rawMode:!!parsed.raw};
+      S.feeds.push(fb); t.feedbackId=fb.id; save(true);
+      $('#modal').classList.remove('on'); toast('批改完成'); render();
+    });
+    break;
+  }
+  case 'mark-stage': {
+    if(!t) break;
+    const idx=Math.min(UI.stage||0,t.stages.length-1);
+    const st=t.stages[idx];
+    if(st.text&&st.text.trim()&&(!st.history||st.history.length===0)) st.history=[{at:Date.now(),text:st.text}];
+    t.doneStages=t.doneStages||[];
+    if(t.doneStages.indexOf(st.key)<0) t.doneStages.push(st.key);
+    if(idx<t.stages.length-1){UI.stage=idx+1; save(true); render(); toast('已保存这一段，进入「'+t.stages[idx+1].label+'」');}
+    else{t.status='done';t.doneAt=Date.now();save(true);render();toast('这段完成了。别忘了大声说一遍。')}
+    break;
+  }
+  case 'fb-mode': UI.fbMode=el.dataset.m; render(); break;
+  case 'fav': {
+    const fb=S.feeds.find(f=>f.id===el.dataset.fid); if(!fb) break;
+    const it=(fb.parsed.issues||[])[+el.dataset.i]; if(!it) break;
+    addFav({original:it.original,suggestion:it.suggestion,reason:it.reason,tag:TYPE_LABEL[it.type],taskId:fb.taskId});
+    break;
+  }
+  case 'fav-logic': {
+    const fb=S.feeds.find(f=>f.id===el.dataset.fid); if(!fb) break;
+    const txt=(fb.parsed.logic||'').trim(); if(!txt){toast('这条反馈没有逻辑字段');break}
+    const orig=((fb.parsed.issues||[])[0]||{}).original||'（见整篇）';
+    addFav({original:orig,suggestion:'',reason:txt,tag:'论证/逻辑',taskId:fb.taskId});
+    break;
+  }
+  case 'fav-chunk': {
+    const fb=S.feeds.find(f=>f.id===el.dataset.fid);
+    addFav({original:el.dataset.en,suggestion:el.dataset.en,reason:el.dataset.note||'可迁移表达',tag:'表达积累',taskId:fb?fb.taskId:null});
+    break;
+  }
+  case 'use-rewrite': {
+    const fb=S.feeds.find(f=>f.id===el.dataset.fid); if(!fb||!fb.parsed.rewrite) break;
+    const st=t.stages[Math.min(UI.stage||0,t.stages.length-1)];
+    if(!st.history||!st.history.length) st.history=[{at:Date.now(),text:st.text||''}];
+    st.text=fb.parsed.rewrite; save(true); toast('已写成修改稿，初稿已保留'); render(); break;
+  }
+  case 'speak-text': {
+    const fb=S.feeds.find(f=>f.id===el.dataset.fid); speakText(fb&&fb.parsed.rewrite||''); break;
+  }
+  case 'speak-cue': {
+    const stage=t.stages[Math.min(UI.stage||0,t.stages.length-1)];
+    speakText(stage.text||'');
+    toast('先听一遍，再自己大声说；建议录一小段自己回听（本应用不评分）'); break;
+  }
+  case 'edit-back': { const ed=$('#editor'); if(ed){ed.focus();ed.scrollIntoView({behavior:'smooth',block:'center'})} break; }
+  case 'flag-fb': {
+    const fb=S.feeds.find(f=>f.id===el.dataset.id); if(!fb) break;
+    fb.flagged=!fb.flagged; save(true); render(); toast(fb.flagged?'已标记不准确，反馈仍保留':'已取消标记'); break;
+  }
+  case 'new-from-followup': {
+    const task=S.tasks.find(x=>x.id===el.dataset.id); if(!task) break;
+    const fb=S.feeds.filter(f=>f.taskId===task.id).sort((a,b)=>b.at-a.at)[0];
+    const fu=(fb&&fb.parsed.followup)||'';
+    if(!fu){toast('没有追问内容');break}
+    const q={id:uid('ai_'),m:'free',t:(getQ(task.qid)||{}).t||'自定义',lv:'mid',min:4,en:fu,zh:'（由上一轮反馈的追问生成）',h:{d:'先给答案，再补原因和例子。',o:[],k:[]},source:'ai'};
+    S.bank.push(Object.assign({},q,{used:1,lastUsed:todayStr()}));
+    const nt=adhocTask('free',q.id);
+    UI.taskId=nt.id; UI.stage=0; UI.hintLevel=0; save(true); setView('practice'); toast('新题已保存到题库，可反复练'); break;
+  }
+  case 'rec-filter': UI.recFilter=el.dataset.f; render(); break;
+  case 'review-practice': openReviewPractice(el.dataset.id); break;
+  case 'rev-show': { const s=$('#revSug'); if(s) s.style.display='block'; break; }
+  case 'rev-save': {
+    const ta=$('#revText'); const x=S.favs.find(f=>f.id===el.dataset.id);
+    if(!ta||!x) break;
+    if(!ta.value.trim()){toast('先写一句再保存');break}
+    x.attempts=x.attempts||[]; x.attempts.push({at:Date.now(),text:ta.value});
+    x.status='weak'; save(true); toast('已保存这次改写；标记为还不熟悉'); $('#modal').classList.remove('on'); render(); break;
+  }
+  case 'rev-add-save': {
+    const ta=$('#revAdd'); const x=S.favs.find(f=>f.id===el.dataset.id);
+    if(!ta||!x) break;
+    if(!ta.value.trim()){toast('先写理由和例子');break}
+    x.attempts=x.attempts||[]; x.attempts.push({at:Date.now(),text:ta.value,kind:'reason-example'});
+    x.status='weak'; save(true); $('#modal').classList.remove('on'); render();
+    toast('已记录理由和例子，标为还不熟悉'); break;
+  }
+  case 'fav-status': {
+    const f=S.favs.find(x=>x.id===el.dataset.id); if(!f) break;
+    f.status=el.dataset.s; save(true); $('#modal').classList.remove('on');
+    render(); toast(f.status==='known'?'标记已掌握':'标记还不熟悉，明天还会出现'); break;
+  }
+  case 'fav-del': {
+    if(!confirm('删除这条收藏？')) break;
+    S.favs=S.favs.filter(x=>x.id!==el.dataset.id); save(true); render(); break;
+  }
+  case 'me-tab': UI.meTab=el.dataset.t; render(); break;
+  case 'set': {
+    const k=el.dataset.k; let v=el.dataset.v;
+    if(['minutes','dailySpeak','hintDefault'].includes(k)) v=+v;
+    S.settings[k]=v;
+    if(k==='exam'){ // 切换考试类型时，把不适用的题目从今日计划里拆掉
+      const bad=S.settings.exam==='general'?'task1a':'task1g';
+      S.tasks.forEach(x=>{if(x.mod===bad&&x.date===todayStr()&&!x.stages.some(s=>s.text&&s.text.trim()))x.status='skipped'});
+    }
+    if(k==='pace'&&!todayTasks().length) buildTodayPlan();
+    save(true); render(); break;
+  }
+  case 'set-min-custom': {
+    const v=prompt('每天多少分钟？（15—120）',String(S.settings.minutes));
+    if(v===null) break;
+    const n=Math.max(5,Math.min(180,parseInt(v,10)||35));
+    S.settings.minutes=n; save(true); render(); break;
+  }
+  case 'toggle-topic': {
+    const tp=el.dataset.t; const arr=S.settings.topics;
+    const i=arr.indexOf(tp); i<0?arr.push(tp):arr.splice(i,1);
+    save(true); render(); break;
+  }
+  case 'set-save-api': {
+    const v=collectSheetInputs();
+    S.settings.aiLimit=Math.max(0,Math.min(50,parseInt(v.limit,10)||0));
+    if(v.url!=null) S.settings.api.url=v.url.trim();
+    if(v.model!=null) S.settings.api.model=v.model.trim();
+    if(v.key!=null) S.settings.api.key=v.key.trim();
+    if(v.proxy!=null) S.settings.api.proxy=v.proxy.trim();
+    S.settings.aiMode=(S.settings.api.url&&S.settings.api.key)?'api':'manual';
+    save(true); toast(S.settings.aiMode==='api'?'已保存，批改将直接调用接口':'已保存（地址或 Key 为空，仍用手动模式）'); render(); break;
+  }
+  case 'set-save-remind': {
+    const v=collectSheetInputs();
+    if(v.remind!=null) S.settings.remind=v.remind.trim();
+    save(true); render(); break;
+  }
+  case 'toggle-remind': {
+    const on=!S.settings.remindOn;
+    if(on&&window.Notification&&Notification.permission!=='granted'){
+      Notification.requestPermission().then(p=>{ if(p!=='granted') toast('浏览器未授权通知，仍然会记录时间但你收不到提醒'); });
+    }
+    S.settings.remindOn=on; save(true); render(); break;
+  }
+  case 'sync-now': syncNow(true); break;
+  case 'cloud-test': { if(readCloudInputs()) cloudTest(); break; }
+  case 'cloud-signin': {
+    const v=readCloudInputs(); if(!v) break;
+    cloudSignIn(v.pass); break;
+  }
+  case 'cloud-signup': {
+    const v=readCloudInputs(); if(!v) break;
+    cloudSignUp(v.pass); break;
+  }
+  case 'cloud-signout': cloudSignOut(); break;
+  case 'toggle-auto': {
+    const c=cloudCfg(); c.auto=!c.auto; save(true); render(); toast(c.auto?'已开启自动同步':'已关闭自动同步，可手动同步'); break;
+  }
+  case 'copy-sql': copyText(CLOUD_SQL); break;
+  case 'cloud-guide': openCloudGuide(); break;
+  case 'export-json': exportJSON(); break;
+  case 'export-md': exportMD(); break;
+  case 'import-json': { const f=$('#importFile'); if(f) f.click(); break; }
+  case 'del-all': {
+    if(!confirm('确定删除全部学习数据？这会清空题目记录、草稿、反馈和收藏，且无法恢复。')) break;
+    if(!confirm('再确认一次：真的要全部删除吗？建议先导出 JSON。')) break;
+    localStorage.removeItem(KEY); S=defaultState(); save(true); UI.taskId=null; render(); toast('已清空本机数据'); break;
+  }
+  case 'record-open': openRecord(el.dataset.id); break;
+  case 'del-record': {
+    const id=el.dataset.id;
+    if(!confirm('删除这条练习记录（含它的反馈）？')) break;
+    S.tasks=S.tasks.filter(x=>x.id!==id); S.feeds=S.feeds.filter(f=>f.taskId!==id);
+    save(true); $('#modal').classList.remove('on'); render(); toast('已删除该记录'); break;
+  }
+  case 'conflict-sheet': openConflictSheet(); break;
+  case 'conf-a': {
+    const c=S.tasks.find(x=>x.id===el.dataset.id); if(!c)break;
+    S.tasks=S.tasks.filter(x=>x.id!==c.id); S.feeds=S.feeds.filter(f=>f.taskId!==c.id);
+    save(true); toast('已保留本机版本，导入版本删除'); openConflictSheet(); render(); break;
+  }
+  case 'conf-b': {
+    const c=S.tasks.find(x=>x.id===el.dataset.id); if(!c)break;
+    const base=S.tasks.find(x=>x.id===c.conflictOf); if(!base)break;
+    base.stages=c.stages; base.status=c.status; base.hintLevel=c.hintLevel;
+    S.tasks=S.tasks.filter(x=>x.id!==c.id);
+    save(true); toast('已保留导入版本'); openConflictSheet(); render(); break;
+  }
+  case 'conf-both': {
+    const c=S.tasks.find(x=>x.id===el.dataset.id); if(!c)break;
+    delete c.conflictOf; save(true); toast('两份都保留'); openConflictSheet(); render(); break;
+  }
+  }
+});
+function copyText(txt,stage){
+  const done=()=>toast('提示词已复制，去粘贴给 AI 吧');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+  }else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done()}catch(e){
+    UI.showPrompt=true; toast('自动复制失败，请手动长按选中提示词');
+    if(currentTask()) openFeedbackSheet(currentTask(),Math.min(UI.stage||0,currentTask().stages.length-1));
+  }
+  ta.remove();
+}
+function addFav(o){
+  if(!o.original||!o.original.trim()){toast('这条没有可收藏的原句');return}
+  if(S.favs.some(f=>f.original===o.original&&f.suggestion===o.suggestion)){toast('已经收藏过了');return}
+  S.favs.push({id:uid('f_'),taskId:o.taskId||null,original:o.original,suggestion:o.suggestion||'',
+    reason:o.reason||'',tag:o.tag||'表达',status:'new',at:Date.now()});
+  save(true); render(); toast('已加入复习');
+}
+document.addEventListener('change',function(ev){
+  if(ev.target&&ev.target.id==='importFile'){
+    const file=ev.target.files&&ev.target.files[0]; if(!file) return;
+    const rd=new FileReader();
+    rd.onload=()=>{importJSON(String(rd.result||''));ev.target.value=''};
+    rd.readAsText(file);
+  }
+});
+window.addEventListener('beforeunload',()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}});
+window.addEventListener('hashchange',()=>{
+  const v=(location.hash||'').replace('#','');
+  if(['home','practice','review','me'].includes(v)&&v!==UI.view){UI.taskId=null;setView(v)}
+});
+
+/* ============ 20. 启动 ============ */
+function boot(){
+  load();
+  loadSess();
+  // 旧版本留下的任务没有来源标记：一律视为自主练习，不让它们堆进今日任务
+  S.tasks.forEach(t=>{ if(!t.plan&&!t.adhoc) t.adhoc=true });
+  buildTodayPlanIfEmpty();
+  const v=(location.hash||'').replace('#','');
+  UI.view=['home','practice','review','me'].includes(v)?v:'home';
+  save(true);
+  render();
+  // 云同步只在用户点「立即同步」时执行，启动时不自动推送
+  // 提醒检查（仅页面打开时）
+  setInterval(()=>{
+    const s=S.settings;
+    if(!s.remindOn||!s.remind) return;
+    const now=new Date();
+    const hm=pad(now.getHours())+':'+pad(now.getMinutes());
+    if(hm===s.remind&&localStorage.getItem(KEY+'.remindDay')!==todayStr()){
+      localStorage.setItem(KEY+'.remindDay',todayStr());
+      if(window.Notification&&Notification.permission==='granted'){
+        new Notification('今天的 30 分钟英语',{body:'口语＋写作＋复习，随时可以开始。'});
+      }else toast('该练英语了：今天还有 '+planMinutes()+' 分钟的内容');
+    }
+  },30000);
+  // 可添加到主屏幕
+  try{
+    const mf={name:'每日英语 · 口语与写作',short_name:'每日英语',start_url:'.',display:'standalone',
+      background_color:'#f5f7f8',theme_color:'#0f766e',icons:[]};
+    const link=document.createElement('link');link.rel='manifest';
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/json'}));
+    document.head.appendChild(link);
+  }catch(e){}
+}
+boot();
+</script>
+</body>
+</html>
