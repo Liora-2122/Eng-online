@@ -764,6 +764,13 @@ function practicePicker(){
       <span class="chev muted">›</span>
     </div>
   </div>
+  <div class="card tight" data-act="imp-open" style="cursor:pointer;border-style:dashed;border-color:#d8e2e6;margin-top:8px">
+    <div class="row between">
+      <div class="grow"><div class="bold small">⇪ 批量导入题库</div>
+        <div class="tiny muted">一次粘贴一整批题目，或把词表变成题目（自建 ${S.bank.filter(q=>q.source==='user').length} 题）</div></div>
+      <span class="chev muted">›</span>
+    </div>
+  </div>
   <div class="section-title"><span class="bar"></span>口语</div>
   ${modCard('p1','Part 1 短回答','日常小问题：直接回答＋原因＋例子（3 分钟）')}
   ${modCard('p2','Part 2 长回答','话题卡：写提纲，再组织成完整叙述（可分两天）')}
@@ -929,6 +936,111 @@ function openAddQ(){
       <div class="tiny muted" style="margin-top:8px">口语题不评分发音；写作题按所选分类的流程批改（Task 2 仍是三天模式）。</div>
     </div>`;
   $('#modal').classList.add('on');
+}
+
+/* ============ 8c. 批量导入题库 / 词表转题目 ============ */
+const IMP_MODS=[['p1','Part 1 短回答'],['p2','Part 2 长回答'],['p3','Part 3 深入讨论'],['free','自由话题'],['trans','中译英'],['para','逻辑段落'],['task2','Task 2 大作文'],['task1a','Task 1 学术图表'],['task1g','Task 1 培训书信']];
+function impModLabel(m){const p=IMP_MODS.find(x=>x[0]===m);return p?p[1]:m}
+function impIsMod(m){return IMP_MODS.some(x=>x[0]===m)}
+// 把一个原始记录整理成题库题目
+function impNorm(o,defMod){
+  const mod=impIsMod(o.m)?o.m:defMod;
+  const en=String(o.en||'').trim(), zh=String(o.zh||'').trim();
+  const t=String(o.t||o.topic||'我的题目').trim().slice(0,8);
+  let h=o.h;
+  if(typeof h==='string') h={d:h,o:[],k:[]};
+  if(!h||typeof h!=='object') h={d:String(o.hint||o.d||'').trim(),o:[],k:[]};
+  h={d:String(h.d||''),o:Array.isArray(h.o)?h.o:[],k:Array.isArray(h.k)?h.k:[]};
+  return {m:mod,en:mod==='trans'?'':en,zh,t,lv:'mid',min:estimateMinutes(mod),h,source:'user'};
+}
+// 解析导入文本：JSON 数组，或每行一条（题型 | 英文 | 中文 | 主题 | 方向提示）
+function parseImport(text,defMod){
+  const items=[],errors=[];
+  const raw=String(text||'').trim();
+  if(!raw) return {items,errors:['内容为空']};
+  if(raw[0]==='['||raw[0]==='{'){
+    let arr=null;
+    try{const j=JSON.parse(raw);arr=Array.isArray(j)?j:(Array.isArray(j.bank)?j.bank:[j])}catch(e){return {items,errors:['JSON 解析失败：'+e.message]}}
+    arr.forEach((o,i)=>{ if(!o||typeof o!=='object'){errors.push('第 '+(i+1)+' 条不是对象');return}
+      const q=impNorm(o,defMod);
+      if(!q.en&&!q.zh){errors.push('第 '+(i+1)+' 条中英文都为空');return}
+      items.push(q) });
+    return {items,errors};
+  }
+  raw.split(/\r?\n/).forEach((line,i)=>{
+    const s=line.trim();
+    if(!s) return;
+    if(i===0&&/^(题型|mod|模块)\s*[|\t,]/i.test(s)) return; // 跳过表头
+    let parts;
+    if(s.indexOf('\t')>=0) parts=s.split('\t');
+    else if(s.indexOf('|')>=0) parts=s.split('|');
+    else if(s.indexOf(',')>=0&&impIsMod(s.split(',')[0].trim())) parts=s.split(',');
+    else parts=[s]; // 整行当英文题干
+    const o={};
+    if(parts.length>=2&&impIsMod(parts[0].trim())){
+      o.m=parts[0].trim(); o.en=parts[1]||''; o.zh=parts[2]||''; o.t=parts[3]||''; o.hint=parts[4]||'';
+    }else{
+      o.en=parts[0]; o.zh=parts[1]||''; o.t=parts[2]||''; o.hint=parts[3]||'';
+    }
+    const q=impNorm(o,defMod);
+    if(!q.en&&!q.zh){errors.push('第 '+(i+1)+' 行没有题干');return}
+    items.push(q);
+  });
+  return {items,errors};
+}
+function readImp(){
+  const s=UI.imp||(UI.imp={mode:'paste',defMod:'p1',items:[],errors:[]});
+  const v=id=>{const e=$('#'+id);return e?e.value:null};
+  const m=v('impMod'); if(m) s.defMod=m;
+  const tx=v('impText'); if(tx!=null) s.rawText=tx;
+  const w=v('impWords'); if(w!=null) s.rawWords=w;
+  const n=v('impN'); if(n!=null) s.n=Math.max(1,Math.min(30,+n||10));
+  return s;
+}
+function openImport(){
+  const st=UI.imp||(UI.imp={mode:'paste',defMod:'p1',items:[],errors:[]});
+  $('#sheet').innerHTML=`
+    <div class="head"><div class="grow"><div class="bold">批量导入题库</div><div class="tiny muted">一次贴一题太慢，这里可以整批进来</div></div>
+      <button class="btn sm ghost" data-act="close-modal">关闭</button></div>
+    <div class="card">
+      <div class="seg" style="margin-bottom:10px">
+        <button class="${st.mode==='paste'?'on':''}" data-act="imp-tab" data-m="paste">粘贴题目</button>
+        <button class="${st.mode==='words'?'on':''}" data-act="imp-tab" data-m="words">词表转题目</button>
+      </div>
+      <div class="field"><label>这批题目的分类</label>
+        <select id="impMod">${IMP_MODS.map(([k,l])=>`<option value="${k}" ${st.defMod===k?'selected':''}>${l}</option>`).join('')}</select>
+      </div>
+      ${st.mode==='paste'?`
+        <div class="field"><label>粘贴题目</label>
+          <textarea id="impText" style="min-height:150px;font-size:12.5px" placeholder="支持两种写法：&#10;1) JSON：[{&quot;en&quot;:&quot;Do you prefer ...&quot;,&quot;zh&quot;:&quot;…&quot;,&quot;t&quot;:&quot;日常&quot;,&quot;hint&quot;:&quot;先表态再给理由&quot;}]&#10;2) 每行一条：英文题干 | 中文 | 主题 | 方向提示&#10;   也可以带题型：p1 | 英文题干 | 中文 | 主题 | 方向提示">${esc(st.rawText||'')}</textarea>
+          <div class="tiny muted" style="margin-top:5px">不带分类的题按上面选的分类入库；英文题干里如果有逗号，请用「|」或制表符分隔。</div>
+        </div>
+      `:`
+        <div class="field"><label>词表（每行一个词，或「词,释义」）</label>
+          <textarea id="impWords" style="min-height:130px;font-size:12.5px" placeholder="indispensable&#10;sustainable&#10;curriculum">${esc(st.rawWords||'')}</textarea></div>
+        <div class="field"><label>每个词生成几道题</label><input type="number" min="1" max="30" id="impN" value="${st.n||10}"></div>
+        <div class="btnrow"><button class="btn grow" data-act="imp-gen">用 AI 生成题目（消耗 1 次批改额度）</button></div>
+        <div class="tiny muted" style="margin-top:6px">生成的是模型新写的练习题，不是抄来的真题，没有版权问题；需要先配好 AI 接口。</div>
+      `}
+      <div class="tiny muted" id="impPrev" style="margin-top:10px"></div>
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn grow" data-act="imp-preview">检查这批题目</button>
+        <button class="btn ghost" data-act="imp-save">导入题库</button>
+      </div>
+      <div class="tiny muted" style="margin-top:8px">重复的题干会被跳过；已导入的题可在练习页按分类反复练。</div>
+    </div>`;
+  $('#modal').classList.add('on');
+}
+function impPreviewText(items,errors){
+  const dup=items.filter(q=>S.bank.some(b=>b.en===q.en||(q.zh&&b.zh===q.zh))).length;
+  const types={};
+  items.forEach(q=>{types[q.m]=(types[q.m]||0)+1});
+  const head=items.length
+    ? `识别到 <b>${items.length}</b> 题（${Object.keys(types).map(m=>impModLabel(m)+' '+types[m]).join('、')}）${dup?'，其中 '+dup+' 题与题库重复会被跳过':''}`
+    : '没有识别到题目';
+  const sample=items.slice(0,3).map((q,i)=>`${i+1}. [${impModLabel(q.m)}] ${esc(q.en||q.zh).slice(0,70)}`).join('<br>');
+  const err=errors.length?'<br><span style="color:#b91c1c">'+errors.slice(0,5).map(esc).join('<br>')+'</span>':'';
+  return head+(sample?'<br>'+sample:'')+err;
 }
 
 /* ============ 9. 编辑器绑定与当前任务 ============ */
@@ -1955,6 +2067,62 @@ document.addEventListener('click',function(ev){
     UI.hintLevel=task.hintLevel||0;
     $('#modal').classList.remove('on');
     setView('practice'); break;
+  }
+  case 'imp-open': UI.imp={mode:'paste',defMod:'p1',items:[],errors:[]}; openImport(); break;
+  case 'imp-tab': { const s=readImp(); s.mode=el.dataset.m; openImport(); break; }
+  case 'imp-preview': {
+    const s=readImp();
+    if(!(s.rawText||'').trim()){toast('先粘贴题目内容');break}
+    const p=parseImport(s.rawText,s.defMod);
+    s.items=p.items; s.errors=p.errors; openImport();
+    const pv=$('#impPrev'); if(pv) pv.innerHTML=impPreviewText(s.items,s.errors);
+    break;
+  }
+  case 'imp-save': {
+    const s=readImp();
+    if(!s.items||!s.items.length){
+      const p=parseImport(s.rawText||'',s.defMod); s.items=p.items; s.errors=p.errors;
+      const pv=$('#impPrev'); if(pv) pv.innerHTML=impPreviewText(s.items,s.errors);
+    }
+    if(!s.items||!s.items.length){toast('没有可导入的题目');break}
+    let added=0, skipped=0;
+    s.items.forEach(q=>{
+      const dup=S.bank.some(b=>b.m===q.m&&((q.en&&b.en===q.en)||(q.zh&&b.zh===q.zh)));
+      if(dup){skipped++;return}
+      S.bank.push(Object.assign({},q,{id:uid('u_'),used:0,lastUsed:null,source:'user'})); added++;
+    });
+    save(true); UI.imp=null; $('#modal').classList.remove('on'); render();
+    toast('已导入 '+added+' 题'+(skipped?'，跳过 '+skipped+' 道重复':''));
+    break;
+  }
+  case 'imp-gen': {
+    const s=readImp();
+    if(!S.settings.api.url){toast('先到「我的 → AI 批改」填接口地址和 Key');break}
+    const words=(s.rawWords||'').split(/\r?\n/).map(x=>x.split(/[,，\t]/)[0].trim()).filter(Boolean);
+    if(!words.length){toast('先粘一份词表');break}
+    const n=Math.min(s.n||10,words.length,30);
+    const mod=s.defMod;
+    const isTrans=mod==='trans';
+    const prompt=[
+      '你是一位雅思英语老师。请依据下面的英语词表，为其中的每个词各生成一道【'+impModLabel(mod)+'】练习题目。',
+      '要求：贴雅思风格、每个词只出一题、不重复、题干'+(isTrans?'留空（en 填空字符串）':'必须是英文')+'；中文题干/释义简短；给一句中文方向提示。',
+      isTrans?'生成的 zh 是一个含该目标词中文含义的完整中文句子（要求译成英文，句子能体现该词的用法）。':'',
+      '词表：'+words.slice(0,n).join(', '),
+      '只输出一个 JSON 数组，不要任何解释：',
+      '[{"en":"题干英文（中译英题型留空）","zh":"中文","t":"主题（两个汉字左右）","hint":"一句中文方向提示"}]'
+    ].filter(Boolean).join('\n');
+    el.disabled=true; el.textContent='生成中…';
+    callAI(prompt).then(txt=>{
+      if(el){el.disabled=false;el.textContent='用 AI 生成题目（消耗 1 次批改额度）'}
+      if(!txt) return;
+      const p=parseImport(txt,mod);
+      if(!p.items.length){toast('AI 返回的内容没能解析成题目，可换个模型再试');return}
+      s.rawText=p.items.map(q=>[q.m,q.en,q.zh,q.t,q.h.d].join(' | ')).join('\n');
+      s.items=p.items; s.errors=p.errors; s.mode='paste'; openImport();
+      const pv=$('#impPrev'); if(pv) pv.innerHTML=impPreviewText(s.items,s.errors);
+      toast('已生成 '+s.items.length+' 题，确认后点「导入题库」');
+    });
+    break;
   }
   case 'addq-open': UI.addQ={mode:'speak',sub:'p1',topic:'我的题目',en:'',zh:''}; openAddQ(); break;
   case 'addq-mod': {
